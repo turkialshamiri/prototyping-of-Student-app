@@ -148,15 +148,18 @@
   gap: 8px;
 }
 
-.sheet-x {
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  background: var(--color-light-blue);
+.prof-hero__avatar,
+.set-row__icon,
+.sheet-x,
+.school-about__header-icon,
+.school-about__badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
+
+.sheet-x { width: 32px; height: 32px; border-radius: 999px; background: var(--color-light-blue); }
 
 .sheet-stack { display: flex; flex-direction: column; gap: 10px; }
 
@@ -229,3 +232,147 @@
 
 .logout-msg { font-size: 0.82rem; color: var(--text-secondary); }
 .logout-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+// Redesigned "About the School" (عن المدرسة) & "About the App" Copyright
+.school-about-sheet { max-height: 88%; }
+
+.school-about {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__header-title,
+  &__card-head { display: flex; align-items: center; gap: 8px; }
+
+  &__header-icon,
+  &__badge { width: 30px; height: 30px; border-radius: 9px; }
+
+  &__header-icon,
+  &__badge--blue {
+    background: var(--color-light-blue);
+    color: var(--color-royal-blue);
+    border: 1px solid var(--border-default);
+  }
+
+  &__badge--green {
+    background: var(--color-soft-green);
+    color: var(--color-lime-green-dark);
+    border: 1px solid var(--status-success-border);
+  }
+
+  &__hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 9px;
+    padding: 16px 14px 14px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #052c65 0%, #0b4a9c 58%, #1267bd 100%);
+    color: var(--color-white);
+    box-shadow: var(--shadow-hero);
+  }
+
+  &__logo-frame {
+    width: 68px;
+    height: 68px;
+    padding: 5px;
+    border-radius: 18px;
+    background: var(--color-white);
+    box-shadow: 0 8px 20px rgba(4, 30, 72, 0.25);
+  }
+
+  &__logo { width: 100%; height: 100%; object-fit: contain; border-radius: 13px; }
+  &__name { font-size: 0.96rem; font-weight: 700; color: var(--color-white); line-height: 1.4; }
+
+  &__card {
+    padding: 13px 14px;
+    border-radius: 16px;
+    background: #f8fbff;
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  &__card-title { font-size: 0.82rem; font-weight: 700; color: var(--color-royal-blue); }
+  &__desc,
+  &__address { font-size: 0.8rem; color: var(--text-primary); text-align: start; line-height: 1.7; }
+  &__address { font-weight: 600; line-height: 1.6; }
+  &__phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+  &__slogan {
+    padding: 13px 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--color-light-blue), var(--color-soft-green));
+    border: 1px solid var(--status-success-border);
+    text-align: center;
+  }
+
+  &__slogan-text { font-size: 0.88rem; font-weight: 700; color: var(--color-royal-blue); line-height: 1.5; }
+}
+
+.school-about__phone-link,
+.app-copyright__phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: var(--color-white);
+  border: 1px solid var(--border-default);
+  color: var(--color-royal-blue);
+  box-shadow: var(--shadow-xs);
+  transition: background-color 150ms, border-color 150ms, transform 150ms;
+
+  &:hover { background: var(--color-light-blue); border-color: var(--color-primary-blue); }
+  &:active { transform: scale(0.97); }
+}
+
+.school-about__phone-icon,
+.app-copyright__phone-icon,
+.app-copyright__icon {
+  width: 25px;
+  height: 25px;
+  border-radius: 8px;
+  background: var(--color-soft-green);
+  color: var(--color-lime-green-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.school-about__phone-num,
+.app-copyright__phone-num {
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.app-copyright {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f8fbff;
+  border: 1px solid var(--border-default);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+
+  &__head { display: inline-flex; align-items: center; gap: 6px; }
+  &__icon { width: 24px; height: 24px; background: var(--color-light-blue); color: var(--color-royal-blue); }
+  &__label { font-size: 0.72rem; font-weight: 700; color: var(--color-primary-blue); }
+  &__phone { border-radius: var(--radius-pill); padding-inline: 16px; }
+  &__phone-icon { border-radius: 50%; }
+}
+
+.about-body .app-copyright__statement { font-size: 0.8rem; font-weight: 700; color: var(--color-royal-blue); line-height: 1.55; }
+
+@media (max-width: 340px) {
+  .school-about__phones { grid-template-columns: 1fr; }
+}

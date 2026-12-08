@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { StudentStateService } from '../../core/services/student-state.service';
 import { AuthRoleService } from '../../core/services/auth-role.service';
+import { APP_COPYRIGHT_INFO } from '../../core/data/mock-account-data';
 import { IconComponent } from '../../shared/ui/icon/icon.component';
 import { StatusBadgeComponent } from '../../shared/ui/status-badge/status-badge.component';
 
@@ -26,6 +27,7 @@ export class ProfilePageComponent {
   protected readonly profile = this.state.activeExtendedProfile;
   protected readonly schoolInfo = this.state.schoolInfo;
   protected readonly contact = this.state.schoolContact;
+  protected readonly appCopyright = APP_COPYRIGHT_INFO;
   protected readonly canSwitchChildren = this.auth.canSwitchChildren;
   protected readonly roleLabel = this.auth.roleLabel;
 

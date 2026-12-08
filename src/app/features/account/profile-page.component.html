@@ -324,23 +324,83 @@
 
 <!-- 5. About School -->
 @if (activeSheet() === 'school') {
-  <div class="ds-sheet" role="dialog" aria-modal="true" aria-label="عن المدرسة">
+  <div class="ds-sheet school-about-sheet" role="dialog" aria-modal="true" aria-label="عن المدرسة">
     <div class="ds-sheet__handle"></div>
     <div class="ds-sheet__header">
-      <h2 class="ds-sheet__title">عن المدرسة</h2>
+      <div class="school-about__header-title">
+        <span class="school-about__header-icon">
+          <app-icon name="graduation-cap" [size]="17" [strokeWidth]="2" />
+        </span>
+        <h2 class="ds-sheet__title">عن المدرسة</h2>
+      </div>
       <button type="button" class="sheet-x" (click)="openSheet(null)" aria-label="إغلاق">
         <app-icon name="x" [size]="17" />
       </button>
     </div>
-    <div class="ds-sheet__body about-body">
-      <img [src]="schoolInfo.logoPath" [alt]="schoolInfo.name" class="about-body__logo" />
-      <h3>{{ schoolInfo.name }}</h3>
-      <p>{{ contact.aboutVision }}</p>
-      <div class="about-meta">
-        <span>{{ contact.address }}</span>
-        <span>{{ contact.workingHours }}</span>
+
+    <div class="ds-sheet__body school-about">
+      <!-- Brand Identity Banner -->
+      <section class="school-about__hero" aria-label="هوية المدرسة">
+        <div class="school-about__logo-frame">
+          <img [src]="schoolInfo.logoPath" [alt]="schoolInfo.name" class="school-about__logo" />
+        </div>
+        <h3 class="school-about__name">{{ schoolInfo.name }}</h3>
+      </section>
+
+      <!-- School Description Card -->
+      <section class="school-about__card" aria-label="نبذة عن المدرسة">
+        <div class="school-about__card-head">
+          <span class="school-about__badge school-about__badge--blue">
+            <app-icon name="graduation-cap" [size]="16" [strokeWidth]="2" />
+          </span>
+          <h4 class="school-about__card-title">نبذة عن المدرسة</h4>
+        </div>
+        <p class="school-about__desc">{{ contact.aboutVision }}</p>
+      </section>
+
+      <!-- School Address Card -->
+      <section class="school-about__card" aria-label="عنوان المدرسة">
+        <div class="school-about__card-head">
+          <span class="school-about__badge school-about__badge--blue">
+            <app-icon name="map-pin" [size]="16" [strokeWidth]="2" />
+          </span>
+          <h4 class="school-about__card-title">العنوان</h4>
+        </div>
+        <p class="school-about__address">{{ contact.address }}</p>
+      </section>
+
+      <!-- Contact Numbers Card -->
+      <section class="school-about__card" aria-label="أرقام التواصل">
+        <div class="school-about__card-head">
+          <span class="school-about__badge school-about__badge--green">
+            <app-icon name="phone" [size]="16" [strokeWidth]="2" />
+          </span>
+          <h4 class="school-about__card-title">أرقام التواصل</h4>
+        </div>
+        <div class="school-about__phones">
+          @for (phoneNum of contact.aboutPhones; track phoneNum) {
+            <a
+              [href]="'tel:' + phoneNum"
+              class="school-about__phone-link"
+              [attr.aria-label]="'الاتصال على ' + phoneNum"
+            >
+              <span class="school-about__phone-icon">
+                <app-icon name="phone" [size]="15" [strokeWidth]="2.1" />
+              </span>
+              <span class="school-about__phone-num tnum" dir="ltr">{{ phoneNum }}</span>
+            </a>
+          }
+        </div>
+      </section>
+
+      <!-- Closing Slogan Highlight -->
+      <div class="school-about__slogan" aria-label="شعار المدرسة">
+        <p class="school-about__slogan-text">{{ contact.aboutSlogan }}</p>
       </div>
-      <button type="button" class="ds-btn ds-btn--primary ds-btn--full" (click)="openSheet(null)">إغلاق</button>
+
+      <button type="button" class="ds-btn ds-btn--primary ds-btn--full" (click)="openSheet(null)">
+        إغلاق
+      </button>
     </div>
   </div>
 }
@@ -363,6 +423,28 @@
         <span>{{ contact.appVersion }}</span>
         <span>العام الدراسي {{ schoolInfo.academicYear }}</span>
       </div>
+
+      <!-- Developer Copyright & Contact -->
+      <section class="app-copyright" aria-label="حقوق الملكية والتطوير">
+        <div class="app-copyright__head">
+          <span class="app-copyright__icon">
+            <app-icon name="shield-check" [size]="15" [strokeWidth]="2" />
+          </span>
+          <span class="app-copyright__label">حقوق الملكية</span>
+        </div>
+        <p class="app-copyright__statement">{{ appCopyright.statement }}</p>
+        <a
+          [href]="'tel:' + appCopyright.phone"
+          class="app-copyright__phone"
+          [attr.aria-label]="'الاتصال على ' + appCopyright.phone"
+        >
+          <span class="app-copyright__phone-icon">
+            <app-icon name="phone" [size]="14" [strokeWidth]="2.1" />
+          </span>
+          <span class="app-copyright__phone-num tnum" dir="ltr">{{ appCopyright.phone }}</span>
+        </a>
+      </section>
+
       <button type="button" class="ds-btn ds-btn--primary ds-btn--full" (click)="openSheet(null)">إغلاق</button>
     </div>
   </div>

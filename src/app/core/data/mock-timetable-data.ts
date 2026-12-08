@@ -81,6 +81,9 @@ export function getSubjectVisual(subject: string): SubjectVisualStyle {
   if (subject.includes('الاجتماعيات')) {
     return { icon: 'globe', tone: 'teal', subjectId: 'social' };
   }
+  if (subject.includes('الذكاء الاصطناعي')) {
+    return { icon: 'sparkles', tone: 'indigo', subjectId: 'ai' };
+  }
   if (subject.includes('الحاسوب')) {
     return { icon: 'grid', tone: 'indigo', subjectId: null };
   }
@@ -206,7 +209,7 @@ export const TIMETABLE_WEEKS: TimetableWeek[] = [
           { subject: 'اللغة الإنجليزية', teacher: 'أ. سامي الحميري', room: 'قاعة 204', state: 'completed' },
           { subject: 'العلوم', teacher: 'أ. أحمد الحضرمي', room: 'مختبر العلوم', state: 'completed' },
           { subject: 'الحاسوب', teacher: 'أ. يونس العبسي', room: 'معمل الحاسوب', state: 'completed' },
-          { subject: 'التربية الرياضية', teacher: 'أ. عادل السياغي', room: 'الملعب الرياضي', state: 'completed' },
+          { subject: 'الذكاء الاصطناعي', teacher: 'أ. لقاء طارق التميمي', room: 'معمل الذكاء الاصطناعي', state: 'completed' },
         ]),
       },
       {
@@ -304,6 +307,7 @@ export const TIMETABLE_WEEKS: TimetableWeek[] = [
           { subject: 'اللغة الإنجليزية', teacher: 'أ. سامي الحميري', room: 'قاعة 204', state: 'upcoming' },
           { subject: 'الاجتماعيات', teacher: 'أ. طارق اليافعي', room: 'قاعة 204', state: 'upcoming' },
           { subject: 'الحاسوب', teacher: 'أ. يونس العبسي', room: 'معمل الحاسوب', state: 'upcoming' },
+          { subject: 'الذكاء الاصطناعي', teacher: 'أ. لقاء طارق التميمي', room: 'معمل الذكاء الاصطناعي', state: 'upcoming' },
           { subject: 'التربية الرياضية', teacher: 'أ. عادل السياغي', room: 'الملعب الرياضي', state: 'upcoming' },
         ]),
       },
@@ -391,6 +395,7 @@ export const TIMETABLE_WEEKS: TimetableWeek[] = [
           { subject: 'اللغة الإنجليزية', teacher: 'أ. سامي الحميري', room: 'قاعة 204 (استماع)', state: 'upcoming' },
           { subject: 'الاجتماعيات', teacher: 'أ. طارق اليافعي', room: 'قاعة 204', state: 'upcoming' },
           { subject: 'الحاسوب', teacher: 'أ. يونس العبسي', room: 'معمل الحاسوب', state: 'upcoming' },
+          { subject: 'الذكاء الاصطناعي', teacher: 'أ. لقاء طارق التميمي', room: 'معمل الذكاء الاصطناعي', state: 'upcoming' },
           { subject: 'التربية الرياضية', teacher: 'أ. عادل السياغي', room: 'الملعب الرياضي', state: 'upcoming' },
         ]),
       },
