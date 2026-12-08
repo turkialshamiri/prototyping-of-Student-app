@@ -1,0 +1,144 @@
+<div class="ds-page animate-enter">
+  <!-- Sticky Top Bar -->
+  <header class="ds-sticky-bar">
+    <a routerLink="/home" class="ds-sticky-bar__back" aria-label="العودة للرئيسية">
+      <app-icon name="arrow-right" [size]="18" [strokeWidth]="2" />
+    </a>
+    <div class="ds-sticky-bar__copy">
+      <h1 class="ds-sticky-bar__title">الحضور والغياب</h1>
+      <span class="ds-sticky-bar__sub">{{ student().name }} • {{ student().shortGrade }}</span>
+    </div>
+    <a routerLink="/location" class="ds-sticky-bar__pill-link">
+      <app-icon name="map-pin" [size]="13" [strokeWidth]="2" />
+      <span>موقع الطالب</span>
+    </a>
+  </header>
+
+  <div class="ds-page__body">
+    <!-- Attendance Overview Hero -->
+    <section class="att-hero" aria-label="ملخص الحضور العام">
+      <div class="att-hero__info">
+        <span class="att-hero__eyebrow">نسبة الانضباط والحضور</span>
+        <h2 class="att-hero__headline">انتظام ممتاز</h2>
+        <p class="att-hero__sub">
+          حاضر اليوم داخل المدرسة • لا توجد حالات غياب هذا الأسبوع
+        </p>
+      </div>
+      <app-progress-ring
+        [value]="currentMonth().percentage"
+        [size]="68"
+        [strokeWidth]="5.5"
+        [numberSize]="16"
+        trackColor="rgba(255,255,255,0.16)"
+        progressColor="#83C91D"
+      />
+    </section>
+
+    <!-- 4-Column Compact Attendance Breakdown -->
+    <div class="att-kpis">
+      <div class="att-kpi">
+        <i class="att-dot att-dot--present"></i>
+        <strong class="tnum">{{ currentMonth().presentDays }}</strong>
+        <span>أيام الحضور</span>
+      </div>
+      <div class="att-kpi">
+        <i class="att-dot att-dot--absent"></i>
+        <strong class="tnum">{{ currentMonth().absentDays }}</strong>
+        <span>الغياب</span>
+      </div>
+      <div class="att-kpi">
+        <i class="att-dot att-dot--late"></i>
+        <strong class="tnum">{{ currentMonth().lateDays }}</strong>
+        <span>التأخير</span>
+      </div>
+      <div class="att-kpi">
+        <i class="att-dot att-dot--excused"></i>
+        <strong class="tnum">{{ currentMonth().excusedDays }}</strong>
+        <span>غياب بعذر</span>
+      </div>
+    </div>
+
+    <!-- Premium Monthly Calendar -->
+    <section class="ds-card cal-card" aria-label="التقويم الشهري للحضور">
+      <div class="cal-head">
+        <button
+          type="button"
+          class="cal-nav"
+          (click)="prevMonth()"
+          [disabled]="monthIndex() >= months.length - 1"
+          aria-label="الشهر السابق"
+        >
+          <app-icon name="chevron-right" [size]="16" [strokeWidth]="2.2" />
+        </button>
+
+        <h3 class="cal-head__month">{{ currentMonth().label }}</h3>
+
+        <button
+          type="button"
+          class="cal-nav"
+          (click)="nextMonth()"
+          [disabled]="monthIndex() === 0"
+          aria-label="الشهر التالي"
+        >
+          <app-icon name="chevron-left" [size]="16" [strokeWidth]="2.2" />
+        </button>
+      </div>
+
+      <div class="cal-grid cal-grid--head" aria-hidden="true">
+        @for (wd of weekdays; track wd) {
+          <span class="cal-wd">{{ wd }}</span>
+        }
+      </div>
+
+      <div class="cal-grid">
+        @for (empty of emptySlots(); track $index) {
+          <span class="cal-empty"></span>
+        }
+
+        @for (d of currentMonth().days; track d.dayNumber) {
+          <span
+            class="cal-day tnum"
+            [class]="'cal-day tnum cal-day--' + d.status + (d.isToday ? ' cal-day--today' : '')"
+          >
+            {{ d.dayNumber }}
+          </span>
+        }
+      </div>
+
+      <div class="cal-legend">
+        <span class="leg-item"><i class="att-dot att-dot--present"></i>حاضر</span>
+        <span class="leg-item"><i class="att-dot att-dot--absent"></i>غائب</span>
+        <span class="leg-item"><i class="att-dot att-dot--late"></i>متأخر</span>
+        <span class="leg-item"><i class="att-dot att-dot--excused"></i>غياب بعذر</span>
+      </div>
+    </section>
+
+    <!-- Chronological Attendance Records -->
+    <section aria-label="سجل الحضور اليومي">
+      <div class="rec-head">
+        <h3 class="rec-head__title">سجل الحضور</h3>
+        <span class="rec-head__sub">{{ currentMonth().label }}</span>
+      </div>
+
+      <div class="ds-card rec-list">
+        @for (rec of currentMonth().records; track rec.id) {
+          <div class="rec-row">
+            <div class="rec-row__top">
+              <div class="rec-row__date">
+                <strong>{{ rec.dayName }}، {{ rec.dateLabel }}</strong>
+                <span class="rec-row__time">وقت الوصول: {{ rec.arrivalTime }}</span>
+              </div>
+              <app-status-badge
+                [label]="rec.statusLabel"
+                [tone]="recordTone(rec.status)"
+                [dot]="true"
+                [compact]="true"
+              />
+            </div>
+            <p class="rec-row__note">{{ rec.note }}</p>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+</div>

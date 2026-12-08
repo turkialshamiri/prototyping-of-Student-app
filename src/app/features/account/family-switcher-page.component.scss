@@ -1,0 +1,118 @@
+.fam-hero {
+  border-radius: 19px;
+  overflow: hidden;
+  background: linear-gradient(140deg, #052c65 0%, #0b4a9c 60%, #1267bd 100%);
+  color: #fff;
+  box-shadow: var(--shadow-hero);
+
+  &__top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 15px 12px;
+  }
+
+  &__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__code { font-size: 0.65rem; color: #d7f5a8; font-weight: 700; }
+  &__name { font-size: 0.96rem; font-weight: 700; margin-top: 2px; }
+  &__meta { display: block; font-size: 0.7rem; color: rgba(255, 255, 255, 0.82); margin-top: 2px; }
+
+  &__note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(4, 34, 79, 0.34);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.67rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+.sec-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.sec-heading { font-size: 0.86rem; font-weight: 700; color: var(--text-primary); }
+.sec-hint { font-size: 0.68rem; color: var(--text-secondary); }
+
+.children-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.child-card {
+  padding: 13px;
+  border-radius: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  border-width: 1.5px;
+
+  &--selected {
+    border-color: var(--color-primary-blue);
+    background: #f8fbff;
+    box-shadow: var(--shadow-md);
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  &__avatar {
+    width: 46px;
+    height: 46px;
+    font-size: 1.05rem;
+    border: 2px solid #fff;
+    box-shadow: 0 3px 10px rgba(6, 59, 131, 0.15);
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__name { font-size: 0.92rem; font-weight: 700; color: var(--text-primary); }
+  &__grade { font-size: 0.72rem; color: var(--text-secondary); }
+  &__summary { font-size: 0.72rem; color: var(--text-secondary); line-height: 1.45; }
+
+  &__metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  &__btn {
+    margin-top: 2px;
+  }
+}
+
+.metric-chip {
+  text-align: center;
+  padding: 5px 4px;
+  border-radius: 9px;
+  background: var(--color-light-blue);
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+
+  strong { color: var(--color-royal-blue); }
+}

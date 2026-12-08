@@ -1,0 +1,172 @@
+<div class="login-page animate-enter">
+  <!-- Clean Brand Header -->
+  <header class="login-header">
+    <div class="login-header__medallion">
+      <img [src]="schoolInfo.logoPath" [alt]="schoolInfo.name" class="login-header__logo" />
+    </div>
+    <h1 class="login-header__title">{{ schoolInfo.name }}</h1>
+    <p class="login-header__sub">تعليمك ومستقبلك أقرب إليك</p>
+  </header>
+
+  <!-- Sleek Connected Segmented Account-Type Bar -->
+  <div class="role-bar" role="radiogroup" aria-label="اختر نوع الحساب">
+    <span
+      class="role-bar__thumb"
+      [class.role-bar__thumb--parent]="selectedRole() === 'parent'"
+      aria-hidden="true"
+    ></span>
+
+    <button
+      type="button"
+      role="radio"
+      class="role-bar__opt"
+      [class.role-bar__opt--active]="selectedRole() === 'student'"
+      [attr.aria-checked]="selectedRole() === 'student'"
+      (click)="chooseRole('student')"
+    >
+      <app-icon name="graduation-cap" [size]="16" [strokeWidth]="2" />
+      <span>طالب</span>
+    </button>
+
+    <button
+      type="button"
+      role="radio"
+      class="role-bar__opt"
+      [class.role-bar__opt--active]="selectedRole() === 'parent'"
+      [attr.aria-checked]="selectedRole() === 'parent'"
+      (click)="chooseRole('parent')"
+    >
+      <app-icon name="users" [size]="16" [strokeWidth]="2" />
+      <span>ولي أمر</span>
+    </button>
+  </div>
+
+  <!-- Refined Login Form Card -->
+  <form class="ds-card login-card" (ngSubmit)="login()">
+    <!-- Contextual Account Preview Pill -->
+    <div class="role-context">
+      <i class="role-context__dot" [class.role-context__dot--green]="selectedRole() === 'parent'"></i>
+      <span>{{ contextNote() }}</span>
+    </div>
+
+    <div class="ds-input-group">
+      <label for="login-id" class="ds-label">{{ identifierLabel() }}</label>
+      <div class="field-wrap">
+        <app-icon
+          [name]="selectedRole() === 'student' ? 'user' : 'phone'"
+          [size]="16"
+          class="field-wrap__icon"
+        />
+        <input
+          id="login-id"
+          name="identifier"
+          type="text"
+          dir="ltr"
+          class="ds-input field-wrap__input field-wrap__input--ltr tnum"
+          [placeholder]="identifierPlaceholder()"
+          [ngModel]="identifier()"
+          (ngModelChange)="identifier.set($event)"
+        />
+      </div>
+    </div>
+
+    <div class="ds-input-group">
+      <label for="login-pass" class="ds-label">كلمة المرور</label>
+      <div class="field-wrap">
+        <app-icon name="lock" [size]="16" class="field-wrap__icon" />
+        <input
+          id="login-pass"
+          name="password"
+          [type]="showPassword() ? 'text' : 'password'"
+          class="ds-input field-wrap__input field-wrap__input--pass"
+          placeholder="••••••••"
+          [ngModel]="password()"
+          (ngModelChange)="password.set($event)"
+        />
+        <button
+          type="button"
+          class="field-wrap__eye"
+          (click)="showPassword.set(!showPassword())"
+          [attr.aria-label]="showPassword() ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'"
+        >
+          <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="16" />
+        </button>
+      </div>
+    </div>
+
+    <div class="login-options">
+      <label class="remember-row">
+        <input
+          type="checkbox"
+          name="remember"
+          [ngModel]="rememberMe()"
+          (ngModelChange)="rememberMe.set($event)"
+        />
+        <span>تذكرني</span>
+      </label>
+
+      <button type="button" class="forgot-link" (click)="openForgot()">
+        نسيت كلمة المرور؟
+      </button>
+    </div>
+
+    <button type="submit" class="ds-btn ds-btn--primary ds-btn--full login-submit">
+      <span>{{ submitLabel() }}</span>
+    </button>
+
+    <div class="bio-divider"><span>أو الدخول السريع</span></div>
+
+    <button
+      type="button"
+      class="bio-btn"
+      [class.bio-btn--verified]="bioVerifying()"
+      (click)="loginWithBiometrics()"
+    >
+      <app-icon [name]="bioVerifying() ? 'check-circle' : 'fingerprint'" [size]="19" [strokeWidth]="1.9" />
+      <span>{{ bioVerifying() ? 'تم التحقق بنجاح...' : 'تسجيل الدخول بالبصمة' }}</span>
+    </button>
+  </form>
+
+  <p class="login-foot">{{ schoolInfo.portalName }} • {{ schoolInfo.academicYear }}</p>
+</div>
+
+<!-- Simulated Forgot Password Bottom Sheet -->
+@if (showForgotSheet()) {
+  <div class="ds-sheet-backdrop" (click)="showForgotSheet.set(false)" aria-hidden="true"></div>
+  <div class="ds-sheet" role="dialog" aria-modal="true" aria-label="استعادة كلمة المرور">
+    <div class="ds-sheet__handle"></div>
+    <div class="ds-sheet__header">
+      <h2 class="ds-sheet__title">استعادة كلمة المرور</h2>
+      <button type="button" class="sheet-x" (click)="showForgotSheet.set(false)" aria-label="إغلاق">
+        <app-icon name="x" [size]="17" />
+      </button>
+    </div>
+    <div class="ds-sheet__body forgot-body">
+      @if (resetSent()) {
+        <div class="reset-ok">
+          <app-icon name="check-circle" [size]="22" />
+          <p>تم إرسال رمز التحقق التجريبي إلى رقم الجوال المسجّل لدى المدرسة.</p>
+        </div>
+        <button type="button" class="ds-btn ds-btn--primary ds-btn--full" (click)="showForgotSheet.set(false)">
+          العودة لتسجيل الدخول
+        </button>
+      } @else {
+        <p class="forgot-body__text">
+          أدخل رقم الجوال المسجّل لإرسال رمز استعادة كلمة المرور:
+        </p>
+        <input
+          type="tel"
+          dir="ltr"
+          class="ds-input tnum"
+          style="text-align: right"
+          placeholder="777 450 218"
+          [ngModel]="recoveryPhone()"
+          (ngModelChange)="recoveryPhone.set($event)"
+        />
+        <button type="button" class="ds-btn ds-btn--primary ds-btn--full" (click)="resetSent.set(true)">
+          إرسال رمز التحقق
+        </button>
+      }
+    </div>
+  </div>
+}

@@ -1,0 +1,188 @@
+<div class="daily-wrap animate-enter">
+  <!-- A. Horizontal Day Selector -->
+  <div class="day-selector" role="tablist" aria-label="اختر اليوم">
+    @for (day of days(); track day.key) {
+      <button
+        type="button"
+        role="tab"
+        class="day-pill"
+        [class.day-pill--selected]="selectedDayKey() === day.key"
+        [class.day-pill--today]="day.isToday"
+        [attr.aria-selected]="selectedDayKey() === day.key"
+        (click)="selectDay.emit(day.key)"
+      >
+        <span class="day-pill__name">{{ day.shortName }}</span>
+        <span class="day-pill__date tnum">{{ day.dateNumber }}</span>
+        @if (day.isToday) {
+          <span class="day-pill__today-dot" aria-label="اليوم"></span>
+        }
+      </button>
+    }
+  </div>
+
+  @if (lessonsOnly().length > 0) {
+    <!-- B. Compact Daily Summary Strip -->
+    <div class="daily-summary" aria-label="ملخص اليوم الدراسي">
+      <div class="ds-sum-cell">
+        <strong class="tnum">{{ lessonsOnly().length }}</strong>
+        <span>عدد الحصص</span>
+      </div>
+      <div class="ds-sum-cell">
+        <strong class="tnum" dir="ltr">{{ firstClassTime() }}</strong>
+        <span>أول حصة</span>
+      </div>
+      <div class="ds-sum-cell">
+        <strong class="tnum" dir="ltr">{{ lastClassTime() }}</strong>
+        <span>آخر حصة</span>
+      </div>
+      <div class="ds-sum-cell">
+        <strong class="tnum">{{ totalStudyDuration() }}</strong>
+        <span>وقت الدراسة</span>
+      </div>
+    </div>
+
+    <!-- D. Current Class Highlight (Today only) OR Next Class Context -->
+    @if (currentLesson(); as live) {
+      <section class="live-hero" aria-label="الحصة الحالية">
+        <div class="live-hero__top">
+          <span class="live-hero__badge">
+            <i class="live-pulse"></i>
+            <span>الحصة الحالية</span>
+          </span>
+          @if (live.remainingMinutes) {
+            <span class="live-hero__rem tnum">متبقي {{ live.remainingMinutes }} دقيقة</span>
+          }
+        </div>
+
+        <div class="live-hero__main">
+          <div class="live-hero__copy">
+            <h2 class="live-hero__subject">{{ live.subject }}</h2>
+            <div class="live-hero__meta">
+              <span>{{ live.teacher }}</span>
+              <span>•</span>
+              <span>{{ live.room }}</span>
+            </div>
+          </div>
+          <div class="live-hero__time tnum" dir="ltr">
+            {{ live.startTime }} – {{ live.endTime }}
+          </div>
+        </div>
+
+        <div class="live-hero__bar" aria-hidden="true">
+          <span class="live-hero__bar-fill" [style.width.%]="live.progressPercent ?? 50"></span>
+        </div>
+      </section>
+    } @else if (nextUpcomingLesson(); as upcoming) {
+      <div class="next-banner">
+        <span class="next-banner__icon">
+          <app-icon name="clock" [size]="15" [strokeWidth]="2" />
+        </span>
+        <div class="next-banner__copy">
+          <strong>الحصة القادمة: {{ upcoming.subject }}</strong>
+          <span>{{ upcoming.teacher }} • <span dir="ltr" class="tnum">{{ upcoming.startTime }} – {{ upcoming.endTime }}</span></span>
+        </div>
+      </div>
+    }
+
+    <!-- C. Daily Vertical Class Timeline (with Break Periods) -->
+    <ol class="timeline" [attr.aria-label]="'جدول حصص يوم ' + activeDay().dayName">
+      @for (entry of activeDay().entries; track entry.id; let isLast = $last) {
+        @if (entry.kind === 'break') {
+          <!-- E. Lightweight Break Period Element -->
+          <li class="tl-break">
+            <div class="tl-rail" aria-hidden="true">
+              <span class="tl-break__node">
+                <app-icon name="coffee" [size]="11" [strokeWidth]="2.1" />
+              </span>
+              @if (!isLast) {
+                <span class="tl-line tl-line--dashed"></span>
+              }
+            </div>
+            <div class="tl-break__pill">
+              <span class="tl-break__title">{{ entry.title }}</span>
+              <span class="tl-break__meta tnum">
+                <span dir="ltr">{{ entry.startTime }} – {{ entry.endTime }}</span>
+                • {{ entry.durationMinutes }} د
+              </span>
+            </div>
+          </li>
+        } @else {
+          @let vis = visual(entry.subject);
+          <li
+            class="tl-item"
+            [class.tl-item--completed]="entry.state === 'completed'"
+            [class.tl-item--current]="entry.state === 'current'"
+            [class.tl-item--next]="entry.state === 'next'"
+          >
+            <div class="tl-rail" aria-hidden="true">
+              <span class="tl-node">
+                @if (entry.state === 'completed') {
+                  <app-icon name="check" [size]="11" [strokeWidth]="2.8" />
+                } @else if (entry.state === 'current') {
+                  <i class="tl-node__dot"></i>
+                } @else {
+                  <span class="tl-node__num tnum">{{ entry.period }}</span>
+                }
+              </span>
+              @if (!isLast) {
+                <span class="tl-line"></span>
+              }
+            </div>
+
+            <a
+              class="ds-card lesson-card"
+              [class.ds-card--interactive]="!!vis.subjectId"
+              [routerLink]="vis.subjectId ? ['/subjects', vis.subjectId] : null"
+            >
+              <div class="lesson-card__top">
+                <div class="lesson-card__lead">
+                  <span class="subj-badge" [class]="'subj-badge subj-badge--' + vis.tone">
+                    <app-icon [name]="vis.icon" [size]="16" [strokeWidth]="1.9" />
+                  </span>
+                  <div class="lesson-card__titles">
+                    <h3 class="lesson-card__subject">{{ entry.subject }}</h3>
+                    <span class="lesson-card__teacher">{{ entry.teacher }}</span>
+                  </div>
+                </div>
+
+                @if (entry.state === 'current') {
+                  <app-status-badge label="الحصة الحالية" tone="info" [dot]="true" [pulse]="true" [compact]="true" />
+                } @else if (entry.state === 'next') {
+                  <app-status-badge label="القادمة" tone="success" [dot]="true" [compact]="true" />
+                } @else if (entry.state === 'completed') {
+                  <span class="state-done">مكتملة</span>
+                } @else {
+                  <span class="state-later tnum">حصة {{ entry.period }}</span>
+                }
+              </div>
+
+              <div class="lesson-card__foot">
+                <span class="meta-item tnum">
+                  <app-icon name="clock" [size]="12" [strokeWidth]="2" />
+                  <span dir="ltr">{{ entry.startTime }} – {{ entry.endTime }}</span>
+                </span>
+                <span class="meta-item">
+                  <app-icon name="map-pin" [size]="12" [strokeWidth]="2" />
+                  <span>{{ entry.room }}</span>
+                </span>
+                <span class="dur-pill tnum">{{ entry.durationMinutes }} د</span>
+              </div>
+            </a>
+          </li>
+        }
+      }
+    </ol>
+  } @else {
+    <!-- F. Graceful Daily Empty State -->
+    <div class="ds-card empty-day">
+      <span class="empty-day__icon">
+        <app-icon name="calendar" [size]="26" [strokeWidth]="1.75" />
+      </span>
+      <h2 class="empty-day__title">لا توجد حصص دراسية في هذا اليوم</h2>
+      <p class="empty-day__sub">يوم {{ activeDay().dayName }} عطلة رسمية — نتمنى لك يوماً سعيداً ومريحاً.</p>
+      <button type="button" class="ds-btn ds-btn--secondary ds-btn--sm" (click)="jumpToToday.emit()">
+        العودة إلى جدول اليوم
+      </button>
+    </div>
+  }
+</div>

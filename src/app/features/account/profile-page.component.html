@@ -1,0 +1,389 @@
+<div class="ds-page animate-enter">
+  <!-- Sticky Top Bar -->
+  <header class="ds-sticky-bar">
+    <div class="ds-sticky-bar__copy">
+      <h1 class="ds-sticky-bar__title">حسابي</h1>
+      <span class="ds-sticky-bar__sub">{{ roleLabel() }} • {{ schoolInfo.name }}</span>
+    </div>
+
+    @if (canSwitchChildren()) {
+      <a routerLink="/family" class="ds-sticky-bar__pill-link">
+        <app-icon name="users" [size]="13" [strokeWidth]="2.1" />
+        <span>الأبناء</span>
+      </a>
+    }
+  </header>
+
+  <div class="ds-page__body">
+    <!-- A. Profile Header -->
+    <section class="prof-hero" aria-label="بيانات الطالب الأساسية">
+      <span
+        class="ds-avatar prof-hero__avatar"
+        [class.ds-avatar--blue]="student().avatarTheme === 'blue'"
+        [class.ds-avatar--green]="student().avatarTheme === 'green'"
+      >
+        {{ student().initials }}
+      </span>
+
+      <div class="prof-hero__copy">
+        <h2 class="prof-hero__name">{{ profile().fullName }}</h2>
+        <span class="prof-hero__grade">{{ student().gradeLabel }}</span>
+        <div class="prof-hero__pills">
+          <span class="id-pill tnum">الرقم الطلابي: {{ profile().studentNumber }}</span>
+          <span class="id-pill">{{ profile().academicYear }}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. Personal Account (View Profile: Personal / Academic / Guardian) -->
+    <section class="ds-card profile-info-card" aria-label="عرض الملف الشخصي">
+      <div class="profile-info-card__head">
+        <div class="profile-info-card__lead">
+          <app-icon name="user" [size]="15" class="profile-info-card__icon" />
+          <h3>عرض الملف الشخصي</h3>
+        </div>
+        <app-status-badge [label]="profile().enrollmentStatus" tone="success" [dot]="true" [compact]="true" />
+      </div>
+
+      <div class="ds-tabs" role="tablist" aria-label="تبويبات الملف الشخصي">
+        <button
+          type="button"
+          role="tab"
+          class="ds-tabs__btn"
+          [class.ds-tabs__btn--active]="infoTab() === 'personal'"
+          (click)="infoTab.set('personal')"
+        >
+          شخصية
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="ds-tabs__btn"
+          [class.ds-tabs__btn--active]="infoTab() === 'academic'"
+          (click)="infoTab.set('academic')"
+        >
+          أكاديمية
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="ds-tabs__btn"
+          [class.ds-tabs__btn--active]="infoTab() === 'guardian'"
+          (click)="infoTab.set('guardian')"
+        >
+          ولي الأمر
+        </button>
+      </div>
+
+      @if (infoTab() === 'personal') {
+        <dl class="kv-list">
+          <div class="kv-row"><dt>الاسم الكامل</dt><dd>{{ profile().fullName }}</dd></div>
+          <div class="kv-row"><dt>تاريخ الميلاد</dt><dd>{{ profile().birthDate }}</dd></div>
+          <div class="kv-row"><dt>الجنس</dt><dd>{{ profile().gender }}</dd></div>
+          <div class="kv-row"><dt>الرقم الطلابي</dt><dd class="tnum" dir="ltr">{{ profile().studentNumber }}</dd></div>
+        </dl>
+      }
+
+      @if (infoTab() === 'academic') {
+        <dl class="kv-list">
+          <div class="kv-row"><dt>الصف الحالي</dt><dd>{{ profile().grade }}</dd></div>
+          <div class="kv-row"><dt>الشعبة والقاعة</dt><dd>{{ profile().classroom }}</dd></div>
+          <div class="kv-row"><dt>العام الدراسي</dt><dd>{{ profile().academicYear }}</dd></div>
+          <div class="kv-row"><dt>حالة القيد</dt><dd>{{ profile().enrollmentStatus }}</dd></div>
+        </dl>
+      }
+
+      @if (infoTab() === 'guardian') {
+        <dl class="kv-list">
+          <div class="kv-row"><dt>ولي الأمر</dt><dd>{{ profile().guardianName }}</dd></div>
+          <div class="kv-row"><dt>صلة القرابة</dt><dd>{{ profile().guardianRelation }}</dd></div>
+          <div class="kv-row"><dt>رقم التواصل</dt><dd class="tnum" dir="ltr">{{ profile().guardianPhone }}</dd></div>
+          <div class="kv-row"><dt>البريد الإلكتروني</dt><dd dir="ltr" class="email-dd">{{ profile().guardianEmail }}</dd></div>
+        </dl>
+      }
+    </section>
+
+    <!-- C. Application Settings -->
+    <!-- Group 1: إعدادات الحساب -->
+    <section aria-label="إعدادات الحساب">
+      <h3 class="grp-title">إعدادات الحساب</h3>
+      <div class="ds-card grp-card">
+        <button type="button" class="set-row" (click)="openSheet('edit')">
+          <span class="set-row__icon set-row__icon--blue"><app-icon name="user" [size]="16" /></span>
+          <div class="set-row__copy">
+            <strong>تعديل البيانات الشخصية</strong>
+            <span>تحديث رقم التواصل والبريد الإلكتروني</span>
+          </div>
+          <app-icon name="chevron-left" [size]="14" class="set-row__chev" />
+        </button>
+
+        <button type="button" class="set-row" (click)="openSheet('password')">
+          <span class="set-row__icon set-row__icon--blue"><app-icon name="lock" [size]="16" /></span>
+          <div class="set-row__copy">
+            <strong>تغيير كلمة المرور</strong>
+            <span>حماية الحساب وتحديث كلمة المرور</span>
+          </div>
+          <app-icon name="chevron-left" [size]="14" class="set-row__chev" />
+        </button>
+
+        @if (canSwitchChildren()) {
+          <a routerLink="/family" class="set-row">
+            <span class="set-row__icon set-row__icon--green"><app-icon name="users" [size]="16" /></span>
+            <div class="set-row__copy">
+              <strong>حساب الأسرة والتبديل بين الأبناء</strong>
+              <span>إدارة ملفات الأبناء المسجّلين</span>
+            </div>
+            <app-icon name="chevron-left" [size]="14" class="set-row__chev" />
+          </a>
+        }
+      </div>
+    </section>
+
+    <!-- Group 2: إعدادات التطبيق -->
+    <section aria-label="إعدادات التطبيق">
+      <h3 class="grp-title">إعدادات التطبيق</h3>
+      <div class="ds-card grp-card">
+        <button type="button" class="set-row" (click)="openSheet('notifications')">
+          <span class="set-row__icon set-row__icon--blue"><app-icon name="bell" [size]="16" /></span>
+          <div class="set-row__copy">
+            <strong>إعدادات الإشعارات</strong>
+            <span>تنبيهات الدرجات والواجبات والحضور</span>
+          </div>
+          <app-icon name="chevron-left" [size]="14" class="set-row__chev" />
+        </button>
+
+        <button type="button" class="set-row" (click)="openSheet('privacy')">
+          <span class="set-row__icon set-row__icon--blue"><app-icon name="shield" [size]="16" /></span>
+          <div class="set-row__copy">
+            <strong>إعدادات الخصوصية</strong>
+            <span>تخصيص أمان وخصوصية العرض</span>
+          </div>
+          <app-icon name="chevron-left" [size]="14" class="set-row__chev" />
+        </button>
+
+        <a routerLink="/location" class="set-row">
+          <span class="set-row__icon set-row__icon--green"><app-icon name="map-pin" [size]="16" /></span>
+          <div class="set-row__copy">
+            <strong>صلاحيات الموقع</strong>
+            <span>داخل الحرم المدرسي فقط وبموافقة ولي الأمر</span>
+          </div>
+          <app-status-badge label="مفعّل" tone="success" [compact]="true" />
+        </a>
+      </div>
+    </section>
+
+    <!-- Group 3: معلومات التطبيق -->
+    <section aria-label="معلومات التطبيق">
+      <h3 class="grp-title">معلومات التطبيق</h3>
+      <div class="ds-card grp-card">
+        <button type="button" class="set-row" (click)="openSheet('school')">
+          <span class="set-row__icon set-row__icon--blue"><app-icon name="graduation-cap" [size]="16" /></span>
+          <div class="set-row__copy">
+            <strong>عن المدرسة</strong>
+            <span>{{ schoolInfo.name }}</span>
+          </div>
+          <app-icon name="chevron-left" [size]="14" class="set-row__chev" />
+        </button>
+
+        <button type="button" class="set-row" (click)="openSheet('app')">
+          <span class="set-row__icon set-row__icon--blue"><app-icon name="info" [size]="16" /></span>
+          <div class="set-row__copy">
+            <strong>حول التطبيق</strong>
+            <span>{{ contact.appVersion }}</span>
+          </div>
+          <app-icon name="chevron-left" [size]="14" class="set-row__chev" />
+        </button>
+      </div>
+    </section>
+
+    <!-- Account Actions: Logout -->
+    <button type="button" class="logout-btn" (click)="openSheet('logout')">
+      <app-icon name="log-out" [size]="17" [strokeWidth]="2" />
+      <span>تسجيل الخروج</span>
+    </button>
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- ACCOUNT & SETTINGS INTERACTIVE BOTTOM SHEETS                            -->
+<!-- ====================================================================== -->
+@if (activeSheet()) {
+  <div class="ds-sheet-backdrop" (click)="openSheet(null)" aria-hidden="true"></div>
+}
+
+<!-- 1. Edit Personal Info -->
+@if (activeSheet() === 'edit') {
+  <div class="ds-sheet" role="dialog" aria-modal="true" aria-label="تعديل البيانات الشخصية">
+    <div class="ds-sheet__handle"></div>
+    <div class="ds-sheet__header">
+      <h2 class="ds-sheet__title">تعديل البيانات الشخصية</h2>
+      <button type="button" class="sheet-x" (click)="openSheet(null)" aria-label="إغلاق">
+        <app-icon name="x" [size]="17" />
+      </button>
+    </div>
+    <div class="ds-sheet__body sheet-stack">
+      @if (sheetSaved()) {
+        <div class="ok-box">
+          <app-icon name="check-circle" [size]="20" />
+          <span>تم إرسال طلب تحديث البيانات للإدارة المدرسية بنجاح.</span>
+        </div>
+        <button type="button" class="ds-btn ds-btn--primary ds-btn--full" (click)="openSheet(null)">تم</button>
+      } @else {
+        <div class="ds-input-group">
+          <label class="ds-label">رقم جوال ولي الأمر</label>
+          <input type="tel" dir="ltr" class="ds-input tnum" [value]="profile().guardianPhone" />
+        </div>
+        <div class="ds-input-group">
+          <label class="ds-label">البريد الإلكتروني</label>
+          <input type="email" dir="ltr" class="ds-input" [value]="profile().guardianEmail" />
+        </div>
+        <button type="button" class="ds-btn ds-btn--primary ds-btn--full" (click)="saveSheet()">حفظ التعديلات</button>
+      }
+    </div>
+  </div>
+}
+
+<!-- 2. Change Password -->
+@if (activeSheet() === 'password') {
+  <div class="ds-sheet" role="dialog" aria-modal="true" aria-label="تغيير كلمة المرور">
+    <div class="ds-sheet__handle"></div>
+    <div class="ds-sheet__header">
+      <h2 class="ds-sheet__title">تغيير كلمة المرور</h2>
+      <button type="button" class="sheet-x" (click)="openSheet(null)" aria-label="إغلاق">
+        <app-icon name="x" [size]="17" />
+      </button>
+    </div>
+    <div class="ds-sheet__body sheet-stack">
+      @if (sheetSaved()) {
+        <div class="ok-box">
+          <app-icon name="check-circle" [size]="20" />
+          <span>تم تحديث كلمة المرور بنجاح.</span>
+        </div>
+        <button type="button" class="ds-btn ds-btn--primary ds-btn--full" (click)="openSheet(null)">تم</button>
+      } @else {
+        <input type="password" class="ds-input" placeholder="كلمة المرور الحالية" />
+        <input type="password" class="ds-input" placeholder="كلمة المرور الجديدة" />
+        <input type="password" class="ds-input" placeholder="تأكيد كلمة المرور الجديدة" />
+        <button type="button" class="ds-btn ds-btn--primary ds-btn--full" (click)="saveSheet()">حفظ كلمة المرور</button>
+      }
+    </div>
+  </div>
+}
+
+<!-- 3. Notification Preferences -->
+@if (activeSheet() === 'notifications') {
+  <div class="ds-sheet" role="dialog" aria-modal="true" aria-label="إعدادات الإشعارات">
+    <div class="ds-sheet__handle"></div>
+    <div class="ds-sheet__header">
+      <h2 class="ds-sheet__title">إعدادات الإشعارات</h2>
+      <button type="button" class="sheet-x" (click)="openSheet(null)" aria-label="إغلاق">
+        <app-icon name="x" [size]="17" />
+      </button>
+    </div>
+    <div class="ds-sheet__body sheet-stack">
+      <div class="pref-row">
+        <div><strong>إشعارات الدرجات</strong><span>عند اعتماد الدرجات الجديدة</span></div>
+        <button type="button" class="toggle-sw" [class.toggle-sw--on]="notifGrades()" (click)="notifGrades.set(!notifGrades())"><i></i></button>
+      </div>
+      <div class="pref-row">
+        <div><strong>تذكير الواجبات</strong><span>قبل موعد تسليم الواجبات</span></div>
+        <button type="button" class="toggle-sw" [class.toggle-sw--on]="notifHomework()" (click)="notifHomework.set(!notifHomework())"><i></i></button>
+      </div>
+      <div class="pref-row">
+        <div><strong>تنبيهات الحضور</strong><span>إشعار فوري عند الحضور أو الغياب</span></div>
+        <button type="button" class="toggle-sw" [class.toggle-sw--on]="notifAttendance()" (click)="notifAttendance.set(!notifAttendance())"><i></i></button>
+      </div>
+      <button type="button" class="ds-btn ds-btn--primary ds-btn--full" (click)="openSheet(null)">حفظ</button>
+    </div>
+  </div>
+}
+
+<!-- 4. Privacy Preferences -->
+@if (activeSheet() === 'privacy') {
+  <div class="ds-sheet" role="dialog" aria-modal="true" aria-label="إعدادات الخصوصية">
+    <div class="ds-sheet__handle"></div>
+    <div class="ds-sheet__header">
+      <h2 class="ds-sheet__title">إعدادات الخصوصية</h2>
+      <button type="button" class="sheet-x" (click)="openSheet(null)" aria-label="إغلاق">
+        <app-icon name="x" [size]="17" />
+      </button>
+    </div>
+    <div class="ds-sheet__body sheet-stack">
+      <div class="pref-row">
+        <div><strong>إخفاء الدرجات بالتنبيهات</strong><span>عرض إشعار عام بدون تفاصيل الدرجة</span></div>
+        <button type="button" class="toggle-sw" [class.toggle-sw--on]="privacyHideScores()" (click)="privacyHideScores.set(!privacyHideScores())"><i></i></button>
+      </div>
+      <div class="pref-row">
+        <div><strong>الدخول السريع بالبصمة</strong><span>تفعيل التحقق الحيوي عند فتح التطبيق</span></div>
+        <button type="button" class="toggle-sw" [class.toggle-sw--on]="privacyBiometric()" (click)="privacyBiometric.set(!privacyBiometric())"><i></i></button>
+      </div>
+      <button type="button" class="ds-btn ds-btn--primary ds-btn--full" (click)="openSheet(null)">حفظ</button>
+    </div>
+  </div>
+}
+
+<!-- 5. About School -->
+@if (activeSheet() === 'school') {
+  <div class="ds-sheet" role="dialog" aria-modal="true" aria-label="عن المدرسة">
+    <div class="ds-sheet__handle"></div>
+    <div class="ds-sheet__header">
+      <h2 class="ds-sheet__title">عن المدرسة</h2>
+      <button type="button" class="sheet-x" (click)="openSheet(null)" aria-label="إغلاق">
+        <app-icon name="x" [size]="17" />
+      </button>
+    </div>
+    <div class="ds-sheet__body about-body">
+      <img [src]="schoolInfo.logoPath" [alt]="schoolInfo.name" class="about-body__logo" />
+      <h3>{{ schoolInfo.name }}</h3>
+      <p>{{ contact.aboutVision }}</p>
+      <div class="about-meta">
+        <span>{{ contact.address }}</span>
+        <span>{{ contact.workingHours }}</span>
+      </div>
+      <button type="button" class="ds-btn ds-btn--primary ds-btn--full" (click)="openSheet(null)">إغلاق</button>
+    </div>
+  </div>
+}
+
+<!-- 6. About Application -->
+@if (activeSheet() === 'app') {
+  <div class="ds-sheet" role="dialog" aria-modal="true" aria-label="حول التطبيق">
+    <div class="ds-sheet__handle"></div>
+    <div class="ds-sheet__header">
+      <h2 class="ds-sheet__title">حول التطبيق</h2>
+      <button type="button" class="sheet-x" (click)="openSheet(null)" aria-label="إغلاق">
+        <app-icon name="x" [size]="17" />
+      </button>
+    </div>
+    <div class="ds-sheet__body about-body">
+      <img [src]="schoolInfo.logoPath" [alt]="schoolInfo.name" class="about-body__logo" />
+      <h3>{{ schoolInfo.portalName }}</h3>
+      <p>تطبيق رسمي لمتابعة المسيرة الدراسية، الحضور، الأنشطة، والتواصل المباشر مع إدارة مدارس أنوار المعرفة الحديثة.</p>
+      <div class="about-meta">
+        <span>{{ contact.appVersion }}</span>
+        <span>العام الدراسي {{ schoolInfo.academicYear }}</span>
+      </div>
+      <button type="button" class="ds-btn ds-btn--primary ds-btn--full" (click)="openSheet(null)">إغلاق</button>
+    </div>
+  </div>
+}
+
+<!-- 7. Logout Confirmation -->
+@if (activeSheet() === 'logout') {
+  <div class="ds-sheet" role="dialog" aria-modal="true" aria-label="تأكيد تسجيل الخروج">
+    <div class="ds-sheet__handle"></div>
+    <div class="ds-sheet__header">
+      <h2 class="ds-sheet__title">تسجيل الخروج</h2>
+      <button type="button" class="sheet-x" (click)="openSheet(null)" aria-label="إغلاق">
+        <app-icon name="x" [size]="17" />
+      </button>
+    </div>
+    <div class="ds-sheet__body sheet-stack">
+      <p class="logout-msg">هل ترغب في تسجيل الخروج والعودة إلى شاشة الدخول؟</p>
+      <div class="logout-actions">
+        <button type="button" class="ds-btn ds-btn--secondary" (click)="openSheet(null)">إلغاء</button>
+        <button type="button" class="ds-btn ds-btn--primary" (click)="confirmLogout()">تأكيد الخروج</button>
+      </div>
+    </div>
+  </div>
+}

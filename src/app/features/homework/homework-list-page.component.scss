@@ -1,0 +1,139 @@
+.count-danger {
+  background-color: var(--status-danger-bg) !important;
+  color: var(--status-danger-text) !important;
+}
+
+.hw-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hw-row-card {
+  padding: 12px 13px;
+  border-radius: 15px;
+  border-inline-start-width: 3.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  &--overdue {
+    border-inline-start-color: var(--status-danger-dot);
+    background: #fffdfd;
+  }
+
+  &--pending {
+    border-inline-start-color: var(--status-warning-dot);
+  }
+
+  &--upcoming {
+    border-inline-start-color: var(--color-secondary-blue);
+  }
+
+  &--submitted {
+    border-inline-start-color: var(--color-lime-green);
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__subject-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__subject {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-primary-blue);
+  }
+
+  &__teacher {
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+  }
+
+  &__title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.4;
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 7px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  &__due {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+
+    &--overdue {
+      color: var(--status-danger-text);
+      font-weight: 700;
+    }
+  }
+
+  &__tags {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  &__chev {
+    color: var(--text-tertiary);
+  }
+}
+
+.mini-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--color-light-blue);
+  color: var(--color-royal-blue);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.hw-empty-card {
+  padding: 28px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  &__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--color-soft-green);
+    color: var(--color-lime-green-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__text {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+}

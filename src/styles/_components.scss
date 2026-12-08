@@ -1,0 +1,456 @@
+// =============================================================================
+// SHARED DESIGN SYSTEM PRIMITIVES
+// Reusable Cards, Buttons, Inputs, Badges, Progress Bars, Sheets & Avatars
+// =============================================================================
+
+// 1. Cards
+.ds-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+
+  &--interactive {
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--border-default);
+      box-shadow: var(--shadow-md);
+    }
+
+    &:active {
+      transform: scale(0.988);
+    }
+  }
+
+  &--soft-blue {
+    background-color: var(--color-light-blue);
+    border-color: var(--border-default);
+    box-shadow: none;
+  }
+
+  &--soft-green {
+    background-color: var(--color-soft-green);
+    border-color: var(--status-success-border);
+    box-shadow: none;
+  }
+}
+
+// 2. Buttons
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding-inline: var(--space-4);
+  padding-block: var(--space-2);
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+
+  &:active {
+    transform: scale(0.975);
+  }
+
+  &--sm {
+    min-height: 36px;
+    padding-inline: var(--space-3);
+    font-size: var(--text-sm);
+    border-radius: var(--radius-sm);
+  }
+
+  &--primary {
+    background-color: var(--color-primary-blue);
+    color: var(--color-white);
+    box-shadow: 0 4px 12px rgba(18, 103, 189, 0.22);
+
+    &:hover {
+      background-color: var(--color-royal-blue);
+      box-shadow: 0 6px 16px rgba(6, 59, 131, 0.28);
+    }
+  }
+
+  &--secondary {
+    background-color: var(--color-light-blue);
+    color: var(--color-royal-blue);
+    border: 1px solid var(--border-default);
+
+    &:hover {
+      background-color: var(--color-light-blue-hover);
+      border-color: var(--border-strong);
+    }
+  }
+
+  &--ghost {
+    background-color: transparent;
+    color: var(--color-primary-blue);
+    min-height: 34px;
+    padding-inline: var(--space-2);
+
+    &:hover {
+      background-color: var(--color-light-blue);
+    }
+  }
+
+  &--full {
+    width: 100%;
+  }
+}
+
+// 3. Icon Button
+.ds-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+
+  &:hover {
+    background-color: var(--color-light-blue);
+    border-color: var(--border-default);
+    color: var(--color-royal-blue);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+// 4. Inputs (Design System Foundation)
+.ds-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ds-label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.ds-input {
+  width: 100%;
+  min-height: 44px;
+  padding-inline: var(--space-3);
+  padding-block: var(--space-2);
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+
+  &::placeholder {
+    color: var(--text-tertiary);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-secondary-blue);
+    box-shadow: 0 0 0 3px rgba(57, 136, 217, 0.14);
+  }
+}
+
+// 5. Linear Progress Bar
+.ds-progress {
+  width: 100%;
+  height: 6px;
+  background-color: var(--color-light-blue);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+
+  &__fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary-blue);
+    transition: width var(--duration-slow) var(--ease-standard);
+
+    &--success {
+      background-color: var(--color-lime-green);
+    }
+
+    &--warning {
+      background-color: var(--status-warning-dot);
+    }
+  }
+}
+
+// 6. Avatar
+.ds-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.01em;
+  user-select: none;
+
+  &--blue {
+    background: linear-gradient(135deg, var(--color-royal-blue) 0%, var(--color-primary-blue) 100%);
+    color: var(--color-white);
+  }
+
+  &--soft-blue {
+    background-color: var(--color-light-blue);
+    color: var(--color-royal-blue);
+    border: 1px solid var(--border-default);
+  }
+
+  &--green {
+    background: linear-gradient(135deg, #5b930e 0%, var(--color-lime-green) 100%);
+    color: var(--color-white);
+  }
+}
+
+// 7. Divider
+.ds-divider {
+  height: 1px;
+  width: 100%;
+  background-color: var(--border-subtle);
+}
+
+// 8. Bottom Sheet / Modal Overlay (Scoped inside Mobile Frame)
+.ds-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(6, 59, 131, 0.36);
+  backdrop-filter: blur(3px);
+  z-index: var(--z-backdrop);
+  animation: fadeIn var(--duration-fast) ease both;
+}
+
+.ds-sheet {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  max-height: 82%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface-card);
+  border-start-start-radius: var(--radius-2xl);
+  border-start-end-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-sheet);
+  animation: sheetSlideUp var(--duration-normal) var(--ease-standard) both;
+  overflow: hidden;
+
+  &__handle {
+    width: 38px;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background-color: var(--border-strong);
+    margin: 10px auto 4px;
+    flex-shrink: 0;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-5) var(--space-3);
+    border-bottom: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
+    color: var(--text-primary);
+  }
+
+  &__body {
+    padding: var(--space-4) var(--space-5) calc(var(--space-6) + var(--safe-area-bottom));
+    overflow-y: auto;
+  }
+}
+
+// 9. Shared Sticky Glass Sub-Page Header & Segmented Tabs (Phase 1 -> Phase 2 continuity)
+.ds-page {
+  padding-bottom: 92px;
+
+  &__body {
+    padding: 12px var(--page-padding-inline) 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+
+.ds-sticky-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background-color: rgba(246, 249, 253, 0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(6, 59, 131, 0.06);
+
+  &__back {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background-color: var(--color-white);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-xs);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color var(--duration-fast) ease;
+
+    &:hover {
+      background-color: var(--color-light-blue);
+      color: var(--color-royal-blue);
+    }
+  }
+
+  &__copy {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: 0.9375rem;
+    font-weight: var(--weight-bold);
+    color: var(--text-primary);
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__sub {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: var(--weight-medium);
+    color: var(--text-secondary);
+    line-height: 1.25;
+  }
+
+  &__pill-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-light-blue);
+    border: 1px solid var(--border-default);
+    color: var(--color-royal-blue);
+    font-size: 0.7rem;
+    font-weight: var(--weight-bold);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color var(--duration-fast) ease;
+
+    &:hover {
+      background-color: var(--color-light-blue-hover);
+    }
+  }
+}
+
+.ds-tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 13px;
+  background-color: #eaf1fa;
+  border: 1px solid var(--border-subtle);
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 7px 6px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: var(--weight-semibold);
+    color: var(--text-secondary);
+    transition: all var(--duration-fast) var(--ease-standard);
+    white-space: nowrap;
+
+    &--active {
+      background-color: var(--color-white);
+      color: var(--color-royal-blue);
+      font-weight: var(--weight-bold);
+      box-shadow: 0 2px 6px rgba(6, 59, 131, 0.08);
+    }
+  }
+
+  &__count {
+    min-width: 18px;
+    height: 18px;
+    padding-inline: 5px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-light-blue);
+    color: var(--color-primary-blue);
+    font-size: 0.65rem;
+    font-weight: var(--weight-bold);
+    line-height: 18px;
+    text-align: center;
+  }
+}
+
+.ds-chip-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.ds-filter-chip {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-white);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all var(--duration-fast) ease;
+
+  &--active {
+    background-color: var(--color-royal-blue);
+    border-color: var(--color-royal-blue);
+    color: var(--color-white);
+  }
+}

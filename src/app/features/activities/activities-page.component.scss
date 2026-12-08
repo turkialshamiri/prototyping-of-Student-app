@@ -1,0 +1,134 @@
+.act-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.act-card {
+  overflow: hidden;
+  border-radius: 17px;
+
+  &__visual {
+    position: relative;
+    height: 82px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    color: #fff;
+    overflow: hidden;
+
+    &--royal {
+      background: linear-gradient(135deg, #052c65 0%, #1267bd 100%);
+    }
+
+    &--green {
+      background: linear-gradient(135deg, #063b83 0%, #1e7c6f 55%, #65a30d 100%);
+    }
+
+    &--sky {
+      background: linear-gradient(135deg, #0c4a9c 0%, #3988d9 100%);
+    }
+
+    &--amber {
+      background: linear-gradient(135deg, #063b83 0%, #2563eb 65%, #3988d9 100%);
+    }
+  }
+
+  &__visual-pattern {
+    position: absolute;
+    inset-block-end: -28px;
+    inset-inline-end: -16px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 14px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+
+  &__cat-pill {
+    position: relative;
+    z-index: 1;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(6px);
+    font-size: 0.66rem;
+    font-weight: 700;
+  }
+
+  &__emblem {
+    position: relative;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+  }
+
+  &__body {
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__date {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+  }
+
+  &__title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.35;
+  }
+
+  &__desc {
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 7px;
+    margin-top: 2px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  &__loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.68rem;
+    color: var(--text-tertiary);
+  }
+
+  &__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-primary-blue);
+  }
+}

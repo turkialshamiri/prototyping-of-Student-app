@@ -1,0 +1,32 @@
+.mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background-color: #e7f0fb;
+  border: 1px solid var(--border-subtle);
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 38px;
+    border-radius: 11px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard),
+      box-shadow var(--duration-fast) var(--ease-standard);
+
+    &--active {
+      background-color: var(--color-white);
+      color: var(--color-royal-blue);
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(6, 59, 131, 0.1);
+    }
+  }
+}

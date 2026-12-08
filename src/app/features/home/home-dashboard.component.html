@@ -1,0 +1,167 @@
+<div class="dashboard animate-enter">
+  <!-- Luxury Minimal Glass Top Bar -->
+  <app-dashboard-header
+    [student]="student()"
+    [schoolName]="schoolInfo.name"
+    [logoPath]="schoolInfo.logoPath"
+    [unreadCount]="unreadCount()"
+    [hasMultipleChildren]="hasMultipleChildren()"
+    [isParentMode]="isParent()"
+    (switchStudent)="openStudentSwitcher()"
+    (openNotifications)="openNotifications()"
+  />
+
+  <div class="dashboard__sections">
+    <!-- Refined Architectural Academic Overview -->
+    <app-academic-hero [student]="student()" />
+
+    <!-- Ultra-Compact 4-Column KPI Strip -->
+    <app-quick-stats-grid [stats]="student().stats" />
+
+    <!-- Dedicated "خدماتي" Two-Column Service Launcher Grid -->
+    <app-my-services-grid />
+
+    <!-- Innovative Horizontal Snap Homework Deck (Tapping opens submission page) -->
+    <app-pending-homework [items]="student().homework.slice(0, 3)" />
+
+    <!-- Compact 2x2 Recent Grades -->
+    <app-recent-grades [grades]="student().recentGrades" />
+
+    <!-- Slim School Announcements -->
+    <app-school-announcements
+      [announcements]="announcements()"
+      (readAnnouncement)="openAnnouncement($event)"
+    />
+
+    <!-- Slim Upcoming Activities -->
+    <app-upcoming-activities
+      [activities]="student().activities"
+      (toggleRegister)="toggleActivityRegister($event)"
+    />
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- INTERACTIVE BOTTOM SHEETS                                               -->
+<!-- ====================================================================== -->
+
+@if (showStudentSwitcher() || showNotifications() || activeAnnouncement()) {
+  <div class="ds-sheet-backdrop" (click)="closeAllSheets()" aria-hidden="true"></div>
+}
+
+<!-- 1. Family Student Switcher Sheet (Parent Role Only) -->
+@if (isParent() && showStudentSwitcher()) {
+  <div class="ds-sheet" role="dialog" aria-modal="true" aria-label="اختيار ملف الطالب">
+    <div class="ds-sheet__handle"></div>
+    <div class="ds-sheet__header">
+      <h2 class="ds-sheet__title">التبديل بين الأبناء</h2>
+      <button type="button" class="sheet-close" (click)="closeAllSheets()" aria-label="إغلاق">
+        <app-icon name="x" [size]="17" />
+      </button>
+    </div>
+
+    <div class="ds-sheet__body">
+      <div class="switcher-list">
+        @for (child of students(); track child.id) {
+          <button
+            type="button"
+            class="switcher-item"
+            [class.switcher-item--active]="child.id === student().id"
+            (click)="selectStudent(child.id)"
+          >
+            <span
+              class="ds-avatar switcher-item__avatar"
+              [class.ds-avatar--blue]="child.avatarTheme === 'blue'"
+              [class.ds-avatar--green]="child.avatarTheme === 'green'"
+            >
+              {{ child.initials }}
+            </span>
+
+            <div class="switcher-item__info">
+              <span class="switcher-item__name">{{ child.name }}</span>
+              <span class="switcher-item__grade">{{ child.gradeLabel }}</span>
+            </div>
+
+            <div class="switcher-item__end">
+              <span class="switcher-item__avg tnum">{{ child.average }}%</span>
+              @if (child.id === student().id) {
+                <span class="switcher-item__check" aria-label="المختار حالياً">
+                  <app-icon name="check" [size]="13" [strokeWidth]="2.6" />
+                </span>
+              }
+            </div>
+          </button>
+        }
+      </div>
+
+      <a
+        routerLink="/family"
+        class="ds-btn ds-btn--secondary ds-btn--sm ds-btn--full"
+        style="margin-top: 10px"
+        (click)="closeAllSheets()"
+      >
+        فتح لوحة حساب الأسرة
+      </a>
+    </div>
+  </div>
+}
+
+<!-- 2. Notifications Sheet -->
+@if (showNotifications()) {
+  <div class="ds-sheet" role="dialog" aria-modal="true" aria-label="الإشعارات">
+    <div class="ds-sheet__handle"></div>
+    <div class="ds-sheet__header">
+      <h2 class="ds-sheet__title">الإشعارات</h2>
+      <div class="sheet-header-actions">
+        @if (unreadCount() > 0) {
+          <button type="button" class="ds-btn ds-btn--ghost ds-btn--sm" (click)="markAllRead()">
+            تحديد كمقروء
+          </button>
+        }
+        <button type="button" class="sheet-close" (click)="closeAllSheets()" aria-label="إغلاق">
+          <app-icon name="x" [size]="17" />
+        </button>
+      </div>
+    </div>
+
+    <div class="ds-sheet__body">
+      <div class="notif-list">
+        @for (notif of notifications(); track notif.id) {
+          <div class="notif-item" [class.notif-item--unread]="notif.unread">
+            <div class="notif-item__head">
+              <h3 class="notif-item__title">{{ notif.title }}</h3>
+              <span class="notif-item__time">{{ notif.timeAgo }}</span>
+            </div>
+            <p class="notif-item__body">{{ notif.body }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+<!-- 3. Announcement Reader Sheet -->
+@if (activeAnnouncement(); as ann) {
+  <div class="ds-sheet" role="dialog" aria-modal="true" [attr.aria-label]="ann.title">
+    <div class="ds-sheet__handle"></div>
+    <div class="ds-sheet__header">
+      <h2 class="ds-sheet__title">تفاصيل الإعلان</h2>
+      <button type="button" class="sheet-close" (click)="closeAllSheets()" aria-label="إغلاق">
+        <app-icon name="x" [size]="17" />
+      </button>
+    </div>
+
+    <div class="ds-sheet__body reader-body">
+      <div class="reader-body__meta">
+        <app-status-badge [label]="ann.category" tone="info" [compact]="true" />
+        <span class="reader-body__date">{{ ann.date }}</span>
+      </div>
+      <h3 class="reader-body__title">{{ ann.title }}</h3>
+      <p class="reader-body__text">{{ ann.fullText }}</p>
+
+      <button type="button" class="ds-btn ds-btn--primary ds-btn--full" (click)="closeAllSheets()">
+        حسناً، تم الاطلاع
+      </button>
+    </div>
+  </div>
+}

@@ -1,0 +1,218 @@
+.weekly-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.week-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 11px;
+  border-radius: 15px;
+
+  &__btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--color-light-blue);
+    color: var(--color-royal-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+  }
+
+  &__copy {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2px;
+  }
+
+  &__title-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    h2 { font-size: 0.875rem; font-weight: 700; color: var(--color-royal-blue); }
+  }
+
+  &__range { font-size: 0.68rem; color: var(--text-secondary); }
+}
+
+.week-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+
+.ws-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 3px;
+  gap: 1px;
+
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: 0;
+    top: 22%;
+    height: 56%;
+    width: 1px;
+    background: var(--border-subtle);
+  }
+
+  strong { font-size: 0.78rem; font-weight: 700; color: var(--color-royal-blue); }
+  span { font-size: 0.6rem; color: var(--text-secondary); white-space: nowrap; }
+}
+
+.days-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.day-card {
+  border-radius: 16px;
+  overflow: hidden;
+
+  &--today {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+
+    .day-card__head {
+      background: var(--color-light-blue);
+    }
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    background: #f8fbff;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  &__lead {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  &__name { font-size: 0.84rem; font-weight: 700; color: var(--color-royal-blue); }
+  &__date { font-size: 0.68rem; color: var(--text-secondary); }
+
+  &__open {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--border-subtle);
+    font-size: 0.67rem;
+    font-weight: 700;
+    color: var(--color-primary-blue);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.wk-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+
+  &:not(:last-child) {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  &:hover { background: #f8fbff; }
+
+  &--current {
+    background: #edf5fd;
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  &__subj-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    strong { font-size: 0.8rem; color: var(--text-primary); }
+  }
+
+  &__sub {
+    font-size: 0.66rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__time {
+    font-size: 0.67rem;
+    font-weight: 600;
+    color: var(--color-primary-blue);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+.wk-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  &--blue { background: #edf5fd; color: #1267bd; }
+  &--green { background: #f1f9e8; color: #4d800b; }
+  &--warm { background: #fdf7ed; color: #9a5b13; }
+  &--purple { background: #f4f0fd; color: #6d44b8; }
+  &--sage { background: #eff8f2; color: #1f7a4c; }
+  &--teal { background: #ecf8f8; color: #0f766e; }
+  &--indigo { background: #eef4fd; color: #2563eb; }
+  &--slate { background: #f1f6fa; color: #335c81; }
+}
+
+.wk-live-pill {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--color-primary-blue);
+  color: #fff;
+  font-size: 0.58rem;
+  font-weight: 700;
+}

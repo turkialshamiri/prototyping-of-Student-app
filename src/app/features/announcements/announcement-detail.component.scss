@@ -1,0 +1,124 @@
+.art-cover {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 16px;
+  border-radius: 20px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  box-shadow: var(--shadow-hero);
+
+  &--royal { background: linear-gradient(140deg, #052c65 0%, #1267bd 100%); }
+  &--green { background: linear-gradient(140deg, #063b83 0%, #247b64 55%, #6aa814 100%); }
+  &--sky { background: linear-gradient(140deg, #0e4f9f 0%, #3988d9 100%); }
+
+  &__ring {
+    position: absolute;
+    inset-block-end: -42px;
+    inset-inline-end: -24px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 20px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+
+  &__badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 0.66rem;
+    font-weight: 700;
+  }
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  &__meta {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.82);
+  }
+}
+
+.key-box {
+  padding: 11px 13px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.74rem;
+
+    span { color: var(--text-secondary); }
+    strong { color: var(--color-royal-blue); }
+  }
+}
+
+.article-card {
+  padding: 14px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &__p {
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    line-height: 1.75;
+  }
+}
+
+.rel-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.rel-list {
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.rel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+
+  &:not(:last-child) {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    strong { font-size: 0.8rem; color: var(--text-primary); }
+  }
+
+  &__cat { font-size: 0.65rem; font-weight: 700; color: var(--color-primary-blue); }
+  &__date { font-size: 0.65rem; color: var(--text-tertiary); }
+  &__chev { color: var(--text-tertiary); flex-shrink: 0; }
+}

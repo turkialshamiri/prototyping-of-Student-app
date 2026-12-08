@@ -1,0 +1,158 @@
+<div class="ds-page animate-enter">
+  <!-- Sticky Top Bar -->
+  <header class="ds-sticky-bar">
+    <div class="ds-sticky-bar__copy">
+      <h1 class="ds-sticky-bar__title">الدرجات والنتائج</h1>
+      <span class="ds-sticky-bar__sub">{{ student().name }} • {{ student().termLabel }}</span>
+    </div>
+    <a routerLink="/subjects" class="ds-sticky-bar__pill-link">
+      <app-icon name="book-open" [size]="13" [strokeWidth]="2.1" />
+      <span>المواد</span>
+    </a>
+  </header>
+
+  <div class="ds-page__body">
+    <!-- Academic Summary Hero -->
+    <section class="grades-hero" aria-label="ملخص الدرجات العام">
+      <div class="grades-hero__info">
+        <span class="grades-hero__eyebrow">المعدل التراكمي المعتمد</span>
+        <div class="grades-hero__row">
+          <span class="grades-hero__label">{{ student().performanceLabel }}</span>
+          <span class="grades-hero__delta tnum">+5% هذا الفصل</span>
+        </div>
+        <div class="grades-hero__statuses">
+          <span class="status-pill status-pill--pub tnum">
+            <i class="dot dot--green"></i>
+            {{ publishedCount() }} مواد معتمدة
+          </span>
+          @if (pendingCount() > 0) {
+            <span class="status-pill status-pill--pend tnum">
+              <i class="dot dot--amber"></i>
+              {{ pendingCount() }} قيد الاعتماد
+            </span>
+          }
+        </div>
+      </div>
+
+      <app-progress-ring
+        [value]="student().average"
+        [size]="70"
+        [strokeWidth]="5.5"
+        [numberSize]="17"
+        trackColor="rgba(255,255,255,0.16)"
+        progressColor="#83C91D"
+      />
+    </section>
+
+    <!-- Academic Progress Chart -->
+    <app-mini-chart
+      title="مسار التقدم الدراسي"
+      [points]="progress"
+      deltaLabel="تقدم مستمر"
+    />
+
+    <!-- Assessment Types Breakdown (4 Required Categories) -->
+    <section aria-label="توزيع الدرجات حسب نوع التقييم">
+      <app-section-header
+        title="توزيع التقييمات"
+        actionLabel="سجل التقييمات"
+        actionRoute="/grades/assessments"
+      />
+
+      <div class="cat-grid">
+        @for (cat of categories; track cat.key) {
+          <a
+            class="ds-card ds-card--interactive cat-card"
+            [routerLink]="['/grades/assessments']"
+            [queryParams]="{ category: cat.key }"
+          >
+            <div class="cat-card__top">
+              <span class="cat-card__icon" [class]="'cat-card__icon cat-card__icon--' + cat.accent">
+                <app-icon [name]="cat.icon" [size]="15" [strokeWidth]="2" />
+              </span>
+              <span class="cat-card__pct tnum">{{ cat.percentage }}%</span>
+            </div>
+            <span class="cat-card__name">{{ cat.label }}</span>
+            <div class="cat-card__meta tnum">
+              <span dir="ltr">{{ cat.earned }} / {{ cat.max }}</span>
+              <span>{{ cat.count }} تقييمات</span>
+            </div>
+            <div class="ds-progress cat-card__bar" aria-hidden="true">
+              <div
+                class="ds-progress__fill"
+                [class.ds-progress__fill--success]="cat.percentage >= 90"
+                [style.width.%]="cat.percentage"
+              ></div>
+            </div>
+          </a>
+        }
+      </div>
+    </section>
+
+    <!-- Subject-by-Subject Grades List -->
+    <section aria-label="درجات المواد الدراسية">
+      <app-section-header
+        title="درجات المواد"
+        [count]="subjects().length"
+        actionLabel="التفاصيل"
+        actionRoute="/grades/assessments"
+      />
+
+      <div class="subj-grades-list">
+        @for (subj of subjects(); track subj.id) {
+          <a
+            class="ds-card ds-card--interactive sg-row"
+            [class.sg-row--pending]="subj.publicationStatus === 'pending_approval'"
+            [routerLink]="['/grades/assessments']"
+            [queryParams]="{ subject: subj.id }"
+          >
+            <div class="sg-row__top">
+              <div class="sg-row__lead">
+                <span class="sg-row__icon">
+                  <app-icon [name]="subj.icon" [size]="16" [strokeWidth]="1.9" />
+                </span>
+                <div>
+                  <h3 class="sg-row__name">{{ subj.name }}</h3>
+                  <span class="sg-row__teacher">{{ subj.teacher }}</span>
+                </div>
+              </div>
+
+              @if (subj.publicationStatus === 'published') {
+                <div class="sg-row__score-col">
+                  <span class="sg-row__pct tnum">{{ subj.average }}%</span>
+                  <span class="sg-row__marks tnum">{{ subj.earnedMarks }} / {{ subj.maxMarks }}</span>
+                </div>
+              } @else {
+                <div class="sg-row__score-col">
+                  <app-status-badge label="قيد الاعتماد" tone="warning" [dot]="true" [compact]="true" />
+                  <span class="sg-row__pending-note">النتيجة غير نهائية</span>
+                </div>
+              }
+            </div>
+
+            <div class="sg-row__foot">
+              <div class="ds-progress sg-row__bar" aria-hidden="true">
+                <div
+                  class="ds-progress__fill"
+                  [class.ds-progress__fill--success]="subj.publicationStatus === 'published' && subj.average >= 90"
+                  [class.ds-progress__fill--warning]="subj.publicationStatus === 'pending_approval'"
+                  [style.width.%]="subj.publicationStatus === 'published' ? subj.average : 100"
+                ></div>
+              </div>
+
+              @if (subj.publicationStatus === 'published') {
+                <app-status-badge
+                  [label]="subj.performanceLabel + ' • معتمد'"
+                  [tone]="subj.performanceTone"
+                  [compact]="true"
+                />
+              } @else {
+                <span class="sg-row__review-chip">بانتظار اعتماد الإدارة</span>
+              }
+            </div>
+          </a>
+        }
+      </div>
+    </section>
+  </div>
+</div>

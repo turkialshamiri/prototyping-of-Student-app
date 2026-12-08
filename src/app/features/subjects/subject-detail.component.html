@@ -1,0 +1,196 @@
+<div class="ds-page animate-enter">
+  <!-- Sticky Top Bar -->
+  <header class="ds-sticky-bar">
+    <a routerLink="/subjects" class="ds-sticky-bar__back" aria-label="العودة للمواد">
+      <app-icon name="arrow-right" [size]="18" [strokeWidth]="2" />
+    </a>
+    <div class="ds-sticky-bar__copy">
+      <h1 class="ds-sticky-bar__title">{{ subject().name }}</h1>
+      <span class="ds-sticky-bar__sub">{{ subject().teacher }}</span>
+    </div>
+    <app-status-badge
+      [label]="subject().performanceLabel"
+      [tone]="subject().performanceTone"
+      [dot]="true"
+      [compact]="true"
+    />
+  </header>
+
+  <div class="ds-page__body">
+    <!-- Compact Subject Hero Card -->
+    <section class="subj-hero" aria-label="ملخص المادة">
+      <div class="subj-hero__info">
+        <div class="subj-hero__teacher-row">
+          <span class="subj-hero__icon">
+            <app-icon [name]="subject().icon" [size]="17" [strokeWidth]="1.9" />
+          </span>
+          <div>
+            <h2 class="subj-hero__teacher">{{ subject().teacher }}</h2>
+            <span class="subj-hero__role">{{ subject().teacherTitle }}</span>
+          </div>
+        </div>
+
+        <div class="subj-hero__chips">
+          <span class="hero-chip">
+            <app-icon name="map-pin" [size]="11" />
+            <span>{{ subject().room }}</span>
+          </span>
+          <span class="hero-chip tnum">
+            <app-icon name="clock" [size]="11" />
+            <span>{{ subject().weeklyHours }} حصص/أسبوع</span>
+          </span>
+        </div>
+      </div>
+
+      <app-progress-ring
+        [value]="subject().average"
+        [size]="68"
+        [strokeWidth]="5.5"
+        [numberSize]="16"
+        trackColor="rgba(255,255,255,0.16)"
+        [progressColor]="subject().publicationStatus === 'pending_approval' ? '#F59E0B' : '#83C91D'"
+      />
+    </section>
+
+    <!-- Subject Performance Progress Chart -->
+    <app-mini-chart
+      title="تطور الأداء في المادة"
+      [points]="subject().progressTrend"
+      [deltaLabel]="subject().publicationStatus === 'pending_approval' ? 'مبدئي' : 'تصاعدي'"
+    />
+
+    <!-- Section Tabs -->
+    <div class="ds-tabs" role="tablist" aria-label="أقسام المادة">
+      <button
+        type="button"
+        role="tab"
+        class="ds-tabs__btn"
+        [class.ds-tabs__btn--active]="activeTab() === 'assessments'"
+        (click)="activeTab.set('assessments')"
+      >
+        <span>التقييمات</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="ds-tabs__btn"
+        [class.ds-tabs__btn--active]="activeTab() === 'homework'"
+        (click)="activeTab.set('homework')"
+      >
+        <span>الواجبات</span>
+        <span class="ds-tabs__count tnum">{{ relatedHomework().length }}</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="ds-tabs__btn"
+        [class.ds-tabs__btn--active]="activeTab() === 'feedback'"
+        (click)="activeTab.set('feedback')"
+      >
+        <span>الملاحظات</span>
+      </button>
+    </div>
+
+    <!-- Tab 1: Recent + Upcoming Assessments -->
+    @if (activeTab() === 'assessments') {
+      <div class="tab-stack">
+        <div class="sub-label-row">
+          <h3 class="sub-label">التقييمات الأخيرة</h3>
+          <a
+            [routerLink]="['/grades/assessments']"
+            [queryParams]="{ subject: subject().id }"
+            class="sub-link"
+          >
+            السجل الكامل
+          </a>
+        </div>
+
+        @if (recentAssessments().length) {
+          <div class="ds-card list-card">
+            @for (assessment of recentAssessments(); track assessment.id) {
+              <a
+                class="as-row"
+                [routerLink]="['/grades/assessments']"
+                [queryParams]="{ subject: subject().id }"
+              >
+                <div class="as-row__info">
+                  <span class="as-row__title">{{ assessment.title }}</span>
+                  <span class="as-row__meta">{{ assessment.categoryLabel }} • {{ assessment.date }}</span>
+                </div>
+                <div class="as-row__end">
+                  @if (assessment.publicationStatus === 'published' && assessment.earnedScore !== null) {
+                    <span class="as-row__score tnum">
+                      <strong>{{ assessment.earnedScore }}</strong>/{{ assessment.maxScore }}
+                    </span>
+                  } @else {
+                    <app-status-badge label="قيد الاعتماد" tone="warning" [compact]="true" />
+                  }
+                </div>
+              </a>
+            }
+          </div>
+        } @else {
+          <div class="ds-card empty-mini">لا توجد تقييمات مرصودة مؤخراً.</div>
+        }
+
+        <!-- Upcoming Assessments -->
+        <h3 class="sub-label">التقييمات القادمة</h3>
+        <div class="ds-card list-card">
+          @for (up of subject().upcomingAssessments; track up.id) {
+            <div class="up-row">
+              <div class="up-row__top">
+                <span class="up-row__title">{{ up.title }}</span>
+                <app-status-badge [label]="up.typeLabel" tone="info" [compact]="true" />
+              </div>
+              <p class="up-row__topic">{{ up.topic }}</p>
+              <div class="up-row__foot">
+                <span>{{ up.date }}</span>
+                <span class="tnum">الدرجة: {{ up.maxScore }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Tab 2: Related Homework -->
+    @if (activeTab() === 'homework') {
+      <div class="tab-stack">
+        @if (relatedHomework().length) {
+          @for (hw of relatedHomework(); track hw.id) {
+            <a class="ds-card ds-card--interactive hw-mini" [routerLink]="['/homework', hw.id]">
+              <div class="hw-mini__top">
+                <span class="hw-mini__title">{{ hw.title }}</span>
+                <app-status-badge [label]="hw.statusLabel" [tone]="hwTone(hw.status)" [dot]="true" [compact]="true" />
+              </div>
+              <div class="hw-mini__foot">
+                <span>{{ hw.dueDate }}</span>
+                <span class="hw-mini__go">
+                  <span>فتح الواجب</span>
+                  <app-icon name="chevron-left" [size]="12" [strokeWidth]="2.2" />
+                </span>
+              </div>
+            </a>
+          }
+        } @else {
+          <div class="ds-card empty-mini">لا توجد واجبات مطلوبة حالياً لهذه المادة.</div>
+        }
+      </div>
+    }
+
+    <!-- Tab 3: Teacher Feedback -->
+    @if (activeTab() === 'feedback') {
+      <div class="tab-stack">
+        @for (fb of subject().teacherFeedback; track fb.id) {
+          <div class="ds-card fb-card">
+            <div class="fb-card__head">
+              <app-status-badge [label]="fb.tag" [tone]="fb.tone" [compact]="true" />
+              <span class="fb-card__date">{{ fb.date }}</span>
+            </div>
+            <p class="fb-card__text">{{ fb.text }}</p>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

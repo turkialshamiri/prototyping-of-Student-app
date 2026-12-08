@@ -1,0 +1,112 @@
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 14px 16px;
+  background: linear-gradient(140deg, #052c65 0%, #0b4a9c 56%, #1368bf 100%);
+  color: var(--color-white);
+  box-shadow:
+    0 10px 26px rgba(6, 59, 131, 0.17),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+  &__glow {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(28px);
+
+    &--blue {
+      width: 130px;
+      height: 130px;
+      inset-block-start: -46px;
+      inset-inline-start: -24px;
+      background: rgba(57, 136, 217, 0.42);
+    }
+
+    &--green {
+      width: 96px;
+      height: 96px;
+      inset-block-end: -42px;
+      inset-inline-end: 18px;
+      background: rgba(131, 201, 29, 0.24);
+    }
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  &__top-tags {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__term {
+    font-size: 0.6875rem;
+    font-weight: var(--weight-medium);
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  &__live {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.65rem;
+    font-weight: var(--weight-semibold);
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  &__live-dot {
+    width: 5.5px;
+    height: 5.5px;
+    border-radius: 50%;
+    background-color: var(--color-lime-green);
+    display: inline-block;
+  }
+
+  &__headline {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+
+  &__grade-word {
+    font-size: 1.25rem;
+    font-weight: var(--weight-bold);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  &__sub-tag {
+    font-size: 0.72rem;
+    font-weight: var(--weight-medium);
+    color: #d7f5a8;
+  }
+
+  &__status {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

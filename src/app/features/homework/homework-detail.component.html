@@ -1,0 +1,243 @@
+<div class="ds-page animate-enter">
+  <!-- Consistent Sticky Glass Top Bar -->
+  <header class="ds-sticky-bar">
+    <button type="button" class="ds-sticky-bar__back" (click)="goBack()" aria-label="العودة">
+      <app-icon name="arrow-right" [size]="18" [strokeWidth]="2" />
+    </button>
+    <div class="ds-sticky-bar__copy">
+      <h1 class="ds-sticky-bar__title">تفاصيل الواجب</h1>
+      @if (homework(); as hw) {
+        <span class="ds-sticky-bar__sub">{{ hw.subject }} • {{ hw.teacher }}</span>
+      }
+    </div>
+    @if (homework(); as hw) {
+      <app-status-badge
+        [label]="hw.statusLabel"
+        [tone]="badgeTone(hw.status)"
+        [dot]="true"
+        [compact]="true"
+      />
+    }
+  </header>
+
+  @if (homework(); as hw) {
+    <div class="ds-page__body">
+      <!-- Title & Meta Pills (Due date + Subject + Max Grade) -->
+      <div class="hw-head">
+        <h2 class="hw-head__title">{{ hw.title }}</h2>
+        <div class="hw-head__meta">
+          <span class="meta-pill">
+            <app-icon name="clock" [size]="12" [strokeWidth]="2" />
+            <span>{{ hw.dueDate }}</span>
+          </span>
+          <a [routerLink]="['/subjects', hw.subjectId]" class="meta-pill meta-pill--link">
+            <app-icon name="book-open" [size]="12" [strokeWidth]="2" />
+            <span>{{ hw.subject }}</span>
+          </a>
+          <span class="meta-pill meta-pill--grade tnum">
+            <app-icon name="award" [size]="12" [strokeWidth]="2" />
+            <span>الدرجة القصوى: {{ hw.maxGrade }}</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Instructions & Attachment Preview -->
+      <section class="ds-card ws-card" aria-label="تعليمات ومرفقات الواجب">
+        <div class="ws-card__label">
+          <app-icon name="image" [size]="14" [strokeWidth]="2" />
+          <span>{{ hw.attachmentTitle }}</span>
+        </div>
+
+        <div class="ws-preview">
+          @switch (hw.attachmentType) {
+            @case ('science-cell') {
+              <svg viewBox="0 0 340 132" class="ws-svg" role="img" aria-label="مخطط الخلية النباتية والحيوانية">
+                <rect width="340" height="132" rx="12" fill="#F6FAFE" />
+                <rect x="24" y="20" width="124" height="82" rx="16" fill="#E8F6D5" stroke="#5B930E" stroke-width="2.2" />
+                <rect x="32" y="28" width="108" height="66" rx="11" fill="#F3F9E9" stroke="#83C91D" stroke-width="1.3" stroke-dasharray="4 3" />
+                <circle cx="72" cy="60" r="15" fill="#1267BD" fill-opacity="0.18" stroke="#1267BD" stroke-width="1.8" />
+                <ellipse cx="114" cy="46" rx="11" ry="6" fill="#83C91D" />
+                <ellipse cx="112" cy="76" rx="10" ry="5.5" fill="#83C91D" />
+                <text x="86" y="118" text-anchor="middle" fill="#172B45" font-size="11" font-weight="700">الخلية النباتية</text>
+                <line x1="170" y1="24" x2="170" y2="104" stroke="#D7E4F4" stroke-width="1.2" stroke-dasharray="3 3" />
+                <ellipse cx="254" cy="61" rx="60" ry="40" fill="#E7F1FC" stroke="#1267BD" stroke-width="2.2" />
+                <circle cx="246" cy="58" r="15" fill="#063B83" fill-opacity="0.18" stroke="#063B83" stroke-width="1.8" />
+                <circle cx="282" cy="48" r="6" fill="#3988D9" fill-opacity="0.45" />
+                <circle cx="280" cy="74" r="5" fill="#3988D9" fill-opacity="0.45" />
+                <text x="254" y="118" text-anchor="middle" fill="#172B45" font-size="11" font-weight="700">الخلية الحيوانية</text>
+              </svg>
+            }
+            @case ('math-equations') {
+              <div class="math-sheet" dir="rtl">
+                <div class="math-sheet__row"><span>1</span><strong>3س + 7 = 22</strong></div>
+                <div class="math-sheet__row"><span>2</span><strong>5س − 4 = 2س + 11</strong></div>
+                <div class="math-sheet__row"><span>3</span><strong>2(س + 3) = 18</strong></div>
+              </div>
+            }
+            @case ('arabic-essay') {
+              <div class="arabic-sheet">
+                <strong>«بالعلم تُبنى الأوطان، وبالطموح تتحقق الآمال»</strong>
+                <span>اكتب فقرة منظمة مراعياً علامات الترقيم</span>
+              </div>
+            }
+          }
+        </div>
+
+        <p class="ws-card__prompt">{{ hw.questionPrompt }}</p>
+        <ul class="ws-card__points">
+          @for (pt of hw.questionPoints; track pt) {
+            <li>{{ pt }}</li>
+          }
+        </ul>
+      </section>
+
+      <!-- Submission Confirmation OR Interactive Submission Area -->
+      @if (hw.status === 'submitted') {
+        <section class="ds-card ds-card--soft-green done-card" aria-label="تأكيد تسليم الواجب">
+          <div class="done-card__head">
+            <span class="done-card__icon">
+              <app-icon name="check-circle" [size]="22" [strokeWidth]="2.1" />
+            </span>
+            <div>
+              <h3 class="done-card__title">تم تسليم الواجب بنجاح</h3>
+              <p class="done-card__sub">
+                أُرسلت إجابتك إلى {{ hw.teacher }}
+                @if (hw.submittedAt) { • {{ hw.submittedAt }} }
+              </p>
+            </div>
+          </div>
+
+          @if (hw.submittedAnswer) {
+            <div class="done-card__box">
+              <span>إجابة الطالب:</span>
+              <p>{{ hw.submittedAnswer }}</p>
+            </div>
+          }
+
+          @if (hw.submittedImageName) {
+            <div class="file-chip">
+              <span class="file-chip__left">
+                <app-icon name="image" [size]="14" />
+                <span>{{ hw.submittedImageName }}</span>
+              </span>
+            </div>
+          }
+
+          @if (hw.submittedFileName) {
+            <div class="file-chip">
+              <span class="file-chip__left">
+                <app-icon name="file-check" [size]="14" />
+                <span>{{ hw.submittedFileName }}</span>
+              </span>
+            </div>
+          }
+
+          <a routerLink="/homework" class="ds-btn ds-btn--primary ds-btn--full">
+            عرض جميع الواجبات
+          </a>
+        </section>
+      } @else if (canSolveHomework()) {
+        <section class="ds-card submit-card" aria-label="تسليم الواجب">
+          <div class="ds-input-group">
+            <label for="answer-field" class="ds-label">كتابة الإجابة</label>
+            <textarea
+              id="answer-field"
+              rows="3"
+              class="ds-input submit-card__area"
+              placeholder="اكتب إجابتك هنا بوضوح..."
+              [ngModel]="answerText()"
+              (ngModelChange)="answerText.set($event)"
+            ></textarea>
+          </div>
+
+          <!-- Hidden real file inputs + Simulated Image & Document Pickers -->
+          <input #imgInput type="file" class="sr-only" accept="image/*" (change)="onImageSelected($event)" />
+          <input #docInput type="file" class="sr-only" accept=".pdf,.doc,.docx" (change)="onDocSelected($event)" />
+
+          <div class="attach-grid">
+            <button type="button" class="attach-btn" (click)="simulateImage()">
+              <span class="attach-btn__icon attach-btn__icon--blue">
+                <app-icon name="camera" [size]="17" [strokeWidth]="2" />
+              </span>
+              <span class="attach-btn__label">إضافة صورة</span>
+              <span class="attach-btn__sub">تصوير الحل</span>
+            </button>
+
+            <button type="button" class="attach-btn" (click)="simulateDoc()">
+              <span class="attach-btn__icon attach-btn__icon--green">
+                <app-icon name="paperclip" [size]="17" [strokeWidth]="2" />
+              </span>
+              <span class="attach-btn__label">إرفاق مستند</span>
+              <span class="attach-btn__sub">مستند أو ملف</span>
+            </button>
+          </div>
+
+          <div class="real-pickers">
+            <button type="button" class="real-picker-link" (click)="imgInput.click()">
+              اختيار صورة من الجهاز
+            </button>
+            <span>•</span>
+            <button type="button" class="real-picker-link" (click)="docInput.click()">
+              اختيار ملف من الجهاز
+            </button>
+          </div>
+
+          @if (attachedImageName(); as img) {
+            <div class="file-chip">
+              <span class="file-chip__left">
+                <app-icon name="image" [size]="14" />
+                <span>{{ img }}</span>
+              </span>
+              <button type="button" class="file-chip__rm" (click)="attachedImageName.set(null)" aria-label="حذف الصورة">
+                <app-icon name="x" [size]="13" />
+              </button>
+            </div>
+          }
+
+          @if (attachedDocName(); as doc) {
+            <div class="file-chip">
+              <span class="file-chip__left">
+                <app-icon name="file-text" [size]="14" />
+                <span>{{ doc }}</span>
+              </span>
+              <button type="button" class="file-chip__rm" (click)="attachedDocName.set(null)" aria-label="حذف المستند">
+                <app-icon name="x" [size]="13" />
+              </button>
+            </div>
+          }
+
+          @if (validationHint()) {
+            <p class="submit-card__err" role="alert">{{ validationHint() }}</p>
+          }
+
+          <button type="button" class="ds-btn ds-btn--primary ds-btn--full" (click)="submit()">
+            <app-icon name="send" [size]="16" [strokeWidth]="2" />
+            <span>تسليم الواجب</span>
+          </button>
+        </section>
+      } @else {
+        <!-- Parent Read-Only Monitoring Notice (No solving / editing / uploading allowed) -->
+        <section class="ds-card parent-readonly" aria-label="وضع المتابعة لولي الأمر">
+          <div class="parent-readonly__head">
+            <span class="parent-readonly__icon">
+              <app-icon name="shield-check" [size]="20" [strokeWidth]="2" />
+            </span>
+            <div>
+              <h3>وضع متابعة ولي الأمر (للعرض فقط)</h3>
+              <span>حالة التسليم الحالية: {{ hw.statusLabel }}</span>
+            </div>
+          </div>
+          <p class="parent-readonly__text">
+            يمكنك الاطلاع على تفاصيل الواجب، التعليمات، والموعد النهائي لمتابعة إنجاز الطالب.
+            كتابة الإجابات وإرفاق الملفات وتسليم الواجبات متاح لحساب الطالب فقط.
+          </p>
+        </section>
+      }
+    </div>
+  } @else {
+    <div class="hw-empty">
+      <p>تعذّر العثور على الواجب المطلوب.</p>
+      <a routerLink="/homework" class="ds-btn ds-btn--secondary">العودة للواجبات</a>
+    </div>
+  }
+</div>

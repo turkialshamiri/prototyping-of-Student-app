@@ -1,0 +1,111 @@
+.act-cover {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 16px 18px;
+  border-radius: 20px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  box-shadow: var(--shadow-hero);
+
+  &--royal { background: linear-gradient(140deg, #052c65 0%, #1267bd 100%); }
+  &--green { background: linear-gradient(140deg, #063b83 0%, #1c7c6f 55%, #65a30d 100%); }
+  &--sky { background: linear-gradient(140deg, #0c4a9c 0%, #3988d9 100%); }
+  &--amber { background: linear-gradient(140deg, #063b83 0%, #2563eb 100%); }
+
+  &__ring {
+    position: absolute;
+    inset-block-start: -40px;
+    inset-inline-start: -30px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 18px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+
+  &__badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+
+  &__icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  &__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  &__seats {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.info-tile {
+  padding: 10px 11px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  &__icon { color: var(--color-primary-blue); margin-bottom: 2px; }
+  &__lbl { font-size: 0.65rem; color: var(--text-tertiary); }
+  &__val { font-size: 0.76rem; font-weight: 700; color: var(--text-primary); }
+}
+
+.detail-card {
+  padding: 14px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  &__title { font-size: 0.88rem; font-weight: 700; color: var(--color-royal-blue); }
+  &__text { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.65; }
+  &__sub { font-size: 0.8rem; font-weight: 700; margin-top: 4px; }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 0.75rem;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+  }
+
+  &__check {
+    color: var(--color-lime-green-dark);
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+}

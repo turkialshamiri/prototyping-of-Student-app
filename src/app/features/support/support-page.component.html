@@ -1,0 +1,173 @@
+<div class="ds-page animate-enter">
+  <header class="ds-sticky-bar">
+    <button type="button" class="ds-sticky-bar__back" (click)="goBack()" aria-label="العودة">
+      <app-icon name="arrow-right" [size]="18" [strokeWidth]="2" />
+    </button>
+    <div class="ds-sticky-bar__copy">
+      <h1 class="ds-sticky-bar__title">الدعم الفني والتواصل</h1>
+      <span class="ds-sticky-bar__sub">إدارة مدارس أنوار المعرفة الحديثة</span>
+    </div>
+  </header>
+
+  <div class="ds-page__body">
+    <!-- Contact School Administration Card -->
+    <section class="ds-card contact-card" aria-label="التواصل المباشر مع الإدارة">
+      <div class="contact-card__top">
+        <span class="contact-card__icon">
+          <app-icon name="headphones" [size]="19" [strokeWidth]="1.9" />
+        </span>
+        <div>
+          <h2>التواصل مع إدارة المدرسة</h2>
+          <span>{{ contact.workingHours }}</span>
+        </div>
+      </div>
+
+      <div class="contact-chips">
+        <span class="c-chip">
+          <app-icon name="phone" [size]="13" />
+          <span class="tnum" dir="ltr">{{ contact.phone }}</span>
+        </span>
+        <span class="c-chip">
+          <app-icon name="mail" [size]="13" />
+          <span dir="ltr">{{ contact.email }}</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Tabs: Previous Requests | New Request -->
+    <div class="ds-tabs" role="tablist" aria-label="أقسام الدعم">
+      <button
+        type="button"
+        role="tab"
+        class="ds-tabs__btn"
+        [class.ds-tabs__btn--active]="activeTab() === 'list'"
+        (click)="activeTab.set('list')"
+      >
+        <span>طلباتي السابقة</span>
+        <span class="ds-tabs__count tnum">{{ tickets().length }}</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="ds-tabs__btn"
+        [class.ds-tabs__btn--active]="activeTab() === 'new'"
+        (click)="activeTab.set('new')"
+      >
+        <app-icon name="plus" [size]="13" [strokeWidth]="2.3" />
+        <span>إنشاء طلب جديد</span>
+      </button>
+    </div>
+
+    <!-- Tab 1: Previous Requests -->
+    @if (activeTab() === 'list') {
+      <div class="tickets-list">
+        @for (tk of tickets(); track tk.id) {
+          <a class="ds-card ds-card--interactive tk-card" [routerLink]="['/support', tk.id]">
+            <div class="tk-card__top">
+              <span class="tk-card__code tnum">{{ tk.ticketCode }} • {{ tk.categoryLabel }}</span>
+              <app-status-badge
+                [label]="tk.statusLabel"
+                [tone]="statusTone(tk.status)"
+                [dot]="true"
+                [compact]="true"
+              />
+            </div>
+
+            <h3 class="tk-card__title">{{ tk.title }}</h3>
+
+            <div class="tk-card__foot">
+              <span class="tk-card__date">{{ tk.createdAt }}</span>
+              <span class="tk-card__go">
+                <span>متابعة الطلب</span>
+                <app-icon name="chevron-left" [size]="13" [strokeWidth]="2.2" />
+              </span>
+            </div>
+          </a>
+        }
+      </div>
+    }
+
+    <!-- Tab 2: Create Request / Report Technical Issue -->
+    @if (activeTab() === 'new') {
+      <form class="ds-card form-card" (ngSubmit)="submitRequest()">
+        <div class="ds-input-group">
+          <span class="ds-label">نوع الطلب</span>
+          <div class="cat-pills">
+            @for (c of categories; track c.key) {
+              <button
+                type="button"
+                class="ds-filter-chip"
+                [class.ds-filter-chip--active]="category() === c.key"
+                (click)="category.set(c.key)"
+              >
+                {{ c.label }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="ds-input-group">
+          <label for="tk-title" class="ds-label">عنوان الطلب أو المشكلة</label>
+          <input
+            id="tk-title"
+            name="title"
+            type="text"
+            class="ds-input"
+            placeholder="مثال: استفسار عن جدول الاختبارات"
+            [ngModel]="title()"
+            (ngModelChange)="title.set($event)"
+          />
+        </div>
+
+        <div class="ds-input-group">
+          <label for="tk-msg" class="ds-label">التفاصيل</label>
+          <textarea
+            id="tk-msg"
+            name="message"
+            rows="3"
+            class="ds-input form-card__area"
+            placeholder="اشرح استفسارك أو المشكلة التقنية بإيجاز..."
+            [ngModel]="message()"
+            (ngModelChange)="message.set($event)"
+          ></textarea>
+        </div>
+
+        <!-- Visual Attachments Area -->
+        <div class="ds-input-group">
+          <span class="ds-label">المرفقات (اختياري)</span>
+          @if (attachment(); as file) {
+            <div class="att-chip">
+              <span>
+                <app-icon name="paperclip" [size]="13" />
+                {{ file }}
+              </span>
+              <button type="button" (click)="attachment.set(null)" aria-label="إزالة المرفق">
+                <app-icon name="x" [size]="13" />
+              </button>
+            </div>
+          } @else {
+            <div class="att-actions">
+              <button type="button" class="att-btn" (click)="attachDemo('image')">
+                <app-icon name="image" [size]="15" />
+                <span>إرفاق صورة</span>
+              </button>
+              <button type="button" class="att-btn" (click)="attachDemo('doc')">
+                <app-icon name="paperclip" [size]="15" />
+                <span>إرفاق مستند</span>
+              </button>
+            </div>
+          }
+        </div>
+
+        @if (formError()) {
+          <p class="form-err" role="alert">{{ formError() }}</p>
+        }
+
+        <button type="submit" class="ds-btn ds-btn--primary ds-btn--full">
+          <app-icon name="send" [size]="15" />
+          <span>إرسال الطلب</span>
+        </button>
+      </form>
+    }
+  </div>
+</div>

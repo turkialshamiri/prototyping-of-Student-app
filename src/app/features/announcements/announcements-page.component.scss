@@ -1,0 +1,101 @@
+.ann-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ed-card {
+  overflow: hidden;
+  border-radius: 18px;
+
+  &__cover {
+    position: relative;
+    height: 92px;
+    padding: 12px 13px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    color: #fff;
+    overflow: hidden;
+
+    &--royal { background: linear-gradient(135deg, #052c65 0%, #1267bd 100%); }
+    &--green { background: linear-gradient(135deg, #063b83 0%, #247b64 55%, #6aa814 100%); }
+    &--sky { background: linear-gradient(135deg, #0e4f9f 0%, #3988d9 100%); }
+  }
+
+  &--featured &__cover {
+    height: 118px;
+  }
+
+  &__art {
+    position: absolute;
+    inset-block-end: -34px;
+    inset-inline-end: -20px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 18px solid rgba(255, 255, 255, 0.09);
+    pointer-events: none;
+  }
+
+  &__cat {
+    position: relative;
+    z-index: 1;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 0.66rem;
+    font-weight: 700;
+  }
+
+  &__icon {
+    position: relative;
+    z-index: 1;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+  }
+
+  &__body {
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__meta {
+    display: flex;
+    gap: 5px;
+    font-size: 0.67rem;
+    color: var(--text-tertiary);
+  }
+
+  &__title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.4;
+  }
+
+  &__summary {
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 2px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--color-primary-blue);
+  }
+}
