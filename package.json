@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:gh-pages": "ng build --configuration production --base-href /prototyping-of-Student-app/ && node -e \"const fs=require('fs');const dir='dist/anwar-almaarefa-schools/browser';fs.copyFileSync(dir+'/index.html',dir+'/404.html');fs.writeFileSync(dir+'/.nojekyll','')\"",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
