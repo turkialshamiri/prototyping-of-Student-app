@@ -12,3 +12,4 @@ export const parentOnlyGuard: CanActivateFn = () => {
 
   return router.createUrlTree(['/home']);
 };
+        
