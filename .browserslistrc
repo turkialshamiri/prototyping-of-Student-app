@@ -1,0 +1,11 @@
+# Broad modern desktop & mobile ES-module browser compatibility
+# Ensures esbuild downlevels ES2021/ES2022 JS syntax and modern CSS (e.g. #rrggbbaa, prefixes)
+# for older Android Chrome, iOS Safari, Firefox, Edge, and Samsung Internet builds.
+Chrome >= 90
+ChromeAndroid >= 90
+Edge >= 90
+Firefox >= 90
+FirefoxAndroid >= 90
+Safari >= 14.1
+iOS >= 14.5
+Samsung >= 15

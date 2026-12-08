@@ -4,6 +4,21 @@
   <meta charset="utf-8">
   <title>مدارس أنوار المعرفة الحديثة | البوابة الطلابية</title>
   <base href="/">
+  <script>
+    (function () {
+      try {
+        var baseEl = document.querySelector('base');
+        if (!baseEl) return;
+        var basePath = new URL(baseEl.href).pathname;
+        if (basePath.length > 1 && basePath.endsWith('/')) {
+          var p = window.location.pathname;
+          if (p.toLowerCase().indexOf(basePath.toLowerCase()) === 0 && p.indexOf(basePath) !== 0) {
+            window.history.replaceState(null, '', basePath + p.slice(basePath.length) + window.location.search + window.location.hash);
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#063B83">
   <meta name="description" content="التطبيق الرسمي لمتابعة الطلاب وأولياء الأمور في مدارس أنوار المعرفة الحديثة">

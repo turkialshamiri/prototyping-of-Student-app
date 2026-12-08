@@ -161,6 +161,8 @@
   border-radius: var(--radius-md);
   font-size: var(--text-base);
   color: var(--text-primary);
+  -webkit-appearance: none;
+  appearance: none;
   transition:
     border-color var(--duration-fast) var(--ease-standard),
     box-shadow var(--duration-fast) var(--ease-standard);
@@ -209,6 +211,7 @@
   border-radius: var(--radius-pill);
   font-weight: var(--weight-bold);
   letter-spacing: -0.01em;
+  -webkit-user-select: none;
   user-select: none;
 
   &--blue {
