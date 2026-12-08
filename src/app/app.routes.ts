@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { AppShellComponent } from './layout/app-shell/app-shell.component';
+import { LoginPageComponent } from './features/auth/login-page.component';
 import { HomeDashboardComponent } from './features/home/home-dashboard.component';
 import { parentOnlyGuard } from './core/guards/parent-only.guard';
 
@@ -21,8 +22,7 @@ export const routes: Routes = [
       },
       {
         path: 'login',
-        loadComponent: () =>
-          import('./features/auth/login-page.component').then((m) => m.LoginPageComponent),
+        component: LoginPageComponent,
         title: 'تسجيل الدخول | مدارس أنوار المعرفة الحديثة',
       },
       {
@@ -193,6 +193,6 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: 'home',
+    redirectTo: 'login',
   },
 ];

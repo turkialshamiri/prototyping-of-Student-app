@@ -99,6 +99,6 @@ export class AppShellComponent {
 
   protected readonly hideBottomNav = computed(() => {
     const url = this.currentUrl();
-    return url.startsWith('/splash') || url.startsWith('/login');
+    return url === '' || url === '/' || url.startsWith('/splash') || url.startsWith('/login');
   });
 }
